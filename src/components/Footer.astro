@@ -2,48 +2,75 @@
 import { SITE } from '../config/site';
 
 const year = new Date().getFullYear();
+
+const footerLinks = [
+  { label: 'About',      href: '/about'      },
+  { label: 'Research',   href: '/research'   },
+  { label: 'Contribute', href: '/contribute' },
+  { label: 'Privacy',    href: '/privacy'    },
+];
 ---
 
 <footer class="site-footer" role="contentinfo">
   <div class="container footer-inner">
-    <p class="footer-copy">
-      &copy; {year} {SITE.name}. All rights reserved.
-    </p>
+
+    <div class="footer-left">
+      <p class="footer-tagline">{SITE.description}</p>
+      <p class="footer-copy">&copy; {year} {SITE.name}. All rights reserved.</p>
+    </div>
+
     <nav class="footer-nav" aria-label="Footer navigation">
       <ul role="list">
-        <li><a href="/privacy">Privacy</a></li>
+        {footerLinks.map(({ label, href }) => (
+          <li><a href={href}>{label}</a></li>
+        ))}
       </ul>
     </nav>
+
   </div>
 </footer>
 
 <style>
   .site-footer {
     border-top: var(--border-width) solid var(--color-border);
-    background-color: var(--color-surface);
-    padding-block: var(--space-6);
+    padding-block: var(--space-10);
+    margin-top: var(--space-24);
   }
 
   .footer-inner {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
+    gap: var(--space-8);
     flex-wrap: wrap;
-    gap: var(--space-4);
+  }
+
+  .footer-tagline {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    max-width: 36rem;
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-3);
   }
 
   .footer-copy {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    color: var(--color-text-subtle);
+    letter-spacing: var(--tracking-wide);
   }
 
   .footer-nav ul {
     display: flex;
-    gap: var(--space-5);
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-2);
   }
 
   .footer-nav a {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
     color: var(--color-text-muted);
     text-decoration: none;
     transition: color var(--transition-fast);
@@ -51,5 +78,19 @@ const year = new Date().getFullYear();
 
   .footer-nav a:hover {
     color: var(--color-primary);
+  }
+
+  @media (max-width: 48rem) {
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-nav ul {
+      align-items: flex-start;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
   }
 </style>

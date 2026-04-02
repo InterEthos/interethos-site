@@ -9,59 +9,153 @@ const jsonLD = {
   description: SITE.description,
   url: SITE.url,
 };
+
+const sections = [
+  { id: 'collective', label: 'On the nature of the collective' },
+  { id: 'inquiry',    label: 'On the subject of inquiry'       },
+  { id: 'methodology',label: 'On methodology'                  },
+  { id: 'outputs',    label: 'On outputs in forms'             },
+  { id: 'direction',  label: 'On direction'                    },
+];
 ---
 
 <BaseLayout description={SITE.description} jsonLD={jsonLD}>
 
+  <!-- ---------------------------------------------------------------- Hero -->
   <section class="hero">
     <div class="container hero-inner">
+
       <div class="hero-left">
         <p class="hero-heading">Nullius in verba.</p>
         <p class="hero-sub">Take no one's word.</p>
+        <a href="/about" class="btn btn-primary hero-cta">Join the inquiry</a>
       </div>
+
       <div class="hero-right">
         <p class="hero-desc">{SITE.description}</p>
-        <p class="hero-secondary">
-          We test frameworks against observable conditions — examining what they reveal
-          and what they obscure.
+        <p class="hero-body">
+          InterEthos is fascinated by what the internet does — to culture,
+          economics, identity. The systems it makes available, the questions
+          it keeps promoting and deferring.
         </p>
+        <p class="hero-body">
+          Where most groups study the internet as a policy problem or a
+          technical system, we study it as a cultural form with a character
+          that determines what systems it normalises, produces and normalises.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- Content -->
+  <section class="content-section">
+    <div class="container content-inner">
+
+      <!-- Sidebar -->
+      <aside
+        class="content-sidebar"
+        x-data="sectionNav"
+        aria-label="Page sections"
+      >
+        <p class="sidebar-heading">On InterEthos</p>
+        <p class="sidebar-sub">first-person research</p>
+
+        <nav class="sidebar-nav">
+          {sections.map(({ id, label }) => (
+            <a
+              href={`#${id}`}
+              class="sidebar-link"
+              :class={`{ 'is-active': active === '${id}' }`}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="sidebar-footer-links">
+          <a href="/research" class="sidebar-ext">Research ↗</a>
+          <a href="#" class="sidebar-ext">Get Our Internet ↗</a>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="content-main">
+
+        <div class="content-block" id="collective">
+          <h2 class="content-heading">On the nature of the collective</h2>
+          <p>InterEthos is a transdisciplinary research collective. Transdisciplinary means something specific to us: we are not an elite collection of people with primarily diverse backgrounds doing the thinking. We are an open collection of people with genuinely diverse backgrounds who are doing the thinking. Researchers and engineers. Lawyers and designers. Writers and academics. The qualification for contributing is the quality of the questions you bring, not the institution that trained you to ask them.</p>
+        </div>
+
+        <div class="content-block" id="inquiry">
+          <h2 class="content-heading">On the subject of inquiry</h2>
+          <p>The internet is not a neutral medium. It produces culture, and with that the formation of identity, desire and power. The systems people use daily are explicitly shaping what they consider possible, normal or acceptable. InterEthos examines what those systems express or refuse they have, and the mechanisms through which individuals, communities, platforms, users and institutions — where no individual actor experiences themselves as culpable — find that things are the way they are.</p>
+          <p>Loop logic operates through three interlocking processes. The normalisation of system outputs as authentic performances. The production of inevitability as a felt quality of infrastructure. And the diffused diffusion of responsibility across networks of builders, platforms, users and institutions so no individual actor experiences themselves as culpable for the whole.</p>
+        </div>
+
+        <div class="content-block" id="methodology">
+          <h2 class="content-heading">On methodology</h2>
+          <p>Most of us have been intimately involved in designing, building, shipping and shaping technologies, applications, infrastructure, events, media, public goods, research and ecosystems. The work — and when it's built — is part of what we're studying.</p>
+          <p>We practice first-person infrastructure research and analogous inquiry — ways of knowing that treat knowledge produced by direct participation as primary material. When language fails we build something instead. The prototype is not a product; for us it's how we think and a demonstration that things could be otherwise.</p>
+        </div>
+
+        <div class="content-block" id="outputs">
+          <h2 class="content-heading">On outputs in forms</h2>
+          <p>Our primary output at this stage is research essays — argumentative, informal, transdisciplinary pieces that develop mental models, languages and frameworks for the conditions of digital life, and what if we're honest, more accessible versions of those conditions as we'd like to live.</p>
+          <p>The development of our research always can lead to prototypes, program development, experimentation and new orders of inquiry. And all of these outputs can serve as primitives for further exploration.</p>
+        </div>
+
+        <div class="content-block" id="direction">
+          <h2 class="content-heading">On direction</h2>
+          <p>InterEthos is early. We intend to develop the collective into a decentralised research institute — eventually structured so it is governed by its contributors, accountable to the work rather than to institutional incentives. InterEthos content is everybody's problem to examine. Our Internet moves it toward the life we want to live.</p>
+          <p>We are also interested in people who study these systems from the outside — anthropologists, historians, theologians, policy researchers — whose frameworks illuminate what first-person experience alone cannot see. And we are interested in people who don't fit the category but have something serious to contribute to the questions we're asking.</p>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <section class="statement">
+  <!-- -------------------------------------------------------------- Quote -->
+  <section class="quote-section">
     <div class="container">
-      <blockquote class="statement-text">
-        Knowledge earns its place through evidence.<br />
-        Not through who holds it.
+      <blockquote class="quote-text">
+        How does the internet produce the conditions of its own legitimacy —
+        and what does it take to make those conditions visible enough to change?
       </blockquote>
     </div>
   </section>
 
-  <section class="areas">
-    <div class="container">
-      <h2 class="areas-label">Lines of inquiry</h2>
-      <div class="areas-grid">
-        <a href="/research" class="area-card">
-          <span class="area-index">01</span>
-          <span class="area-title">Power &amp; legitimacy</span>
-          <span class="area-desc">How does the internet produce the conditions of its own legitimacy?</span>
-        </a>
-        <a href="/research" class="area-card">
-          <span class="area-index">02</span>
-          <span class="area-title">Culture &amp; normativity</span>
-          <span class="area-desc">What assumptions about human behaviour are baked into digital infrastructure?</span>
-        </a>
-        <a href="/research" class="area-card">
-          <span class="area-index">03</span>
-          <span class="area-title">Technology &amp; governance</span>
-          <span class="area-desc">Where do technical decisions become political ones — and who notices?</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
 </BaseLayout>
+
+<!-- Scroll-spy for sidebar -->
+<script is:inline>
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('sectionNav', () => ({
+      active: '',
+      observer: null,
+
+      init() {
+        const sectionIds = ['collective', 'inquiry', 'methodology', 'outputs', 'direction'];
+        this.observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) this.active = entry.target.id;
+            }
+          },
+          { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+        );
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) this.observer.observe(el);
+        });
+      },
+
+      destroy() {
+        this.observer?.disconnect();
+      },
+    }));
+  });
+</script>
 
 <style>
   /* ---- Hero ---------------------------------------------------------------- */
@@ -80,7 +174,7 @@ const jsonLD = {
 
   .hero-heading {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 1.75rem + 3.75vw, 4.5rem);
+    font-size: clamp(2.75rem, 1.5rem + 6.25vw, 4.75rem);
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.125rem;
@@ -91,128 +185,208 @@ const jsonLD = {
   .hero-sub {
     font-family: var(--font-display);
     font-style: italic;
-    font-size: clamp(1.25rem, 0.875rem + 1.875vw, 2.25rem);
+    font-size: clamp(1.25rem, 0.75rem + 2.5vw, 2rem);
     font-weight: 400;
     line-height: 1.125;
     color: var(--color-primary);
+    margin-bottom: var(--space-10);
   }
 
   .hero-right {
     padding-top: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
   }
 
   .hero-desc {
     font-size: var(--text-lg);
     line-height: var(--leading-relaxed);
     color: var(--color-text);
-    margin-bottom: var(--space-6);
+    font-weight: var(--font-medium);
   }
 
-  .hero-secondary {
+  .hero-body {
     font-size: var(--text-base);
     line-height: var(--leading-relaxed);
     color: var(--color-text-muted);
   }
 
-  /* ---- Statement ----------------------------------------------------------- */
+  /* ---- Content ------------------------------------------------------------- */
 
-  .statement {
-    padding-block: var(--space-20);
+  .content-section {
+    padding-block: var(--space-16);
+    background-color: var(--color-surface);
+    border-top: var(--border-width) solid var(--color-border);
     border-bottom: var(--border-width) solid var(--color-border);
   }
 
-  .statement-text {
+  .content-inner {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .content-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-8));
+  }
+
+  .sidebar-heading {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
+    font-size: var(--text-base);
+    font-weight: 400;
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+  }
+
+  .sidebar-sub {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    letter-spacing: var(--tracking-wide);
+    margin-bottom: var(--space-6);
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    border-left: var(--border-width) solid var(--color-primary-dim);
+    padding-left: var(--space-4);
+  }
+
+  .sidebar-link {
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding-block: var(--space-1);
+    transition: color var(--transition-fast);
+  }
+
+  .sidebar-link:hover,
+  .sidebar-link.is-active {
+    color: var(--color-primary);
+  }
+
+  .sidebar-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-8);
+    padding-left: var(--space-4);
+  }
+
+  .sidebar-ext {
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .sidebar-ext:hover {
+    color: var(--color-primary);
+  }
+
+  /* Main content */
+  .content-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .content-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-bottom: var(--space-16);
+    border-bottom: var(--border-width) solid var(--color-border-h);
+  }
+
+  .content-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .content-heading {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .content-block p {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text);
+    max-width: 68ch;
+  }
+
+  /* ---- Quote --------------------------------------------------------------- */
+
+  .quote-section {
+    padding-block: var(--space-24);
+    background-color: var(--color-surface-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 0.875rem + 3.125vw, 2.75rem);
     font-weight: 400;
     line-height: var(--leading-snug);
     letter-spacing: -0.125rem;
     color: var(--color-text);
-    max-width: 28rem;
+    max-width: 34rem;
     border-left: 0.25rem solid var(--color-primary);
     padding-left: var(--space-8);
     margin: 0;
   }
 
-  /* ---- Areas --------------------------------------------------------------- */
-
-  .areas {
-    padding-block: var(--space-20);
-  }
-
-  .areas-label {
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-    font-weight: var(--font-semibold);
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-8);
-  }
-
-  .areas-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-4);
-  }
-
-  .area-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-8);
-    background: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    text-decoration: none;
-    transition:
-      background-color var(--transition-fast),
-      border-color var(--transition-fast);
-  }
-
-  .area-card:hover {
-    background: var(--color-surface-2);
-    border-color: var(--color-border-h);
-  }
-
-  .area-index {
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-    font-weight: var(--font-medium);
-    letter-spacing: var(--tracking-wide);
-    color: var(--color-primary);
-  }
-
-  .area-title {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 400;
-    color: var(--color-text);
-    line-height: var(--leading-snug);
-  }
-
-  .area-desc {
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--color-text-muted);
-  }
-
   /* ---- Responsive ---------------------------------------------------------- */
+
+  @media (max-width: 64rem) {
+    .content-inner {
+      grid-template-columns: 11rem 1fr;
+      gap: var(--space-10);
+    }
+  }
 
   @media (max-width: 48rem) {
     .hero-inner {
       grid-template-columns: 1fr;
-      gap: var(--space-8);
+      gap: var(--space-10);
     }
 
-    .areas-grid {
+    .content-inner {
       grid-template-columns: 1fr;
     }
-  }
 
-  @media (min-width: 48rem) and (max-width: 64rem) {
-    .areas-grid {
-      grid-template-columns: repeat(2, 1fr);
+    .content-sidebar {
+      position: static;
+      border-bottom: var(--border-width) solid var(--color-border);
+      padding-bottom: var(--space-8);
+    }
+
+    .sidebar-nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+      border-left: none;
+      border-top: var(--border-width) solid var(--color-border);
+      padding-left: 0;
+      padding-top: var(--space-4);
+      gap: var(--space-4);
+    }
+
+    .sidebar-footer-links {
+      flex-direction: row;
+      padding-left: 0;
+      margin-top: var(--space-4);
     }
   }
 </style>
