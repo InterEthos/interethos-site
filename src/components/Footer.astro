@@ -11,39 +11,41 @@ const footerLinks = [
 ];
 ---
 
-<section class="superfooter grid-bg-mystic" aria-label="InterEthos at a glance">
-  <div class="container superfooter-inner">
+<div class="footer-wrap grid-bg-mystic">
 
-    <div class="superfooter-left">
-      <p class="superfooter-desc">
-        A transdisciplinary research collective examining the interplay between power,
-        culture, and technology on the internet.
-      </p>
-      <p class="superfooter-support">
-        InterEthos Research is proud to support <a href="#" class="superfooter-link">Still Our Internet</a> —
-        an independent nonprofit working at the intersection of digital rights, AI accountability
-        and public-interest technology. InterEthos produces the inquiry. Still Our Internet acts on it.
-      </p>
-      <p class="superfooter-tagline">Nullius in Verba.</p>
+  <section class="superfooter" aria-label="InterEthos at a glance">
+    <div class="container superfooter-inner">
+
+      <div class="superfooter-left">
+        <p class="superfooter-desc">
+          A transdisciplinary research collective examining the interplay between power,
+          culture, and technology on the internet.
+        </p>
+        <p class="superfooter-support">
+          InterEthos Research is proud to support <a href="#" class="superfooter-link">Still Our Internet</a> —
+          an independent nonprofit working at the intersection of digital rights, AI accountability
+          and public-interest technology. InterEthos produces the inquiry. Still Our Internet acts on it.
+        </p>
+        <p class="superfooter-tagline">Nullius in Verba.</p>
+      </div>
+
+      <div class="superfooter-right">
+        <p class="superfooter-lead">
+          Testing frameworks against observable conditions and seeing what they reveal.
+          And what they obscure.
+        </p>
+        <ul class="superfooter-list">
+          <li>First-person infrastructure research</li>
+          <li>Prototype development as a form of argument</li>
+          <li>Transdisciplinary inquiry without institutional allegiance</li>
+        </ul>
+      </div>
+
     </div>
+  </section>
 
-    <div class="superfooter-right">
-      <p class="superfooter-lead">
-        Testing frameworks against observable conditions and seeing what they reveal.
-        And what they obscure.
-      </p>
-      <ul class="superfooter-list">
-        <li>First-person infrastructure research</li>
-        <li>Prototype development as a form of argument</li>
-        <li>Transdisciplinary inquiry without institutional allegiance</li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
-<footer class="site-footer grid-bg-mystic" role="contentinfo">
-  <div class="container footer-inner">
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
 
     <div class="footer-left">
       <p class="footer-tagline">{SITE.description}</p>
@@ -58,12 +60,17 @@ const footerLinks = [
       </ul>
     </nav>
 
-  </div>
-</footer>
+    </div>
+  </footer>
+
+</div>
 
 <style>
-  .site-footer {
+  .footer-wrap {
     border-top: var(--border-width) solid var(--heather);
+  }
+
+  .site-footer {
     padding-block: var(--space-8);
   }
 
@@ -113,7 +120,6 @@ const footerLinks = [
   /* ---- Superfooter --------------------------------------------------------- */
 
   .superfooter {
-    border-top: var(--border-width) solid var(--heather);
     padding-block: var(--space-16);
   }
 

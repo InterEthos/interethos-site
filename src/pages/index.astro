@@ -28,7 +28,7 @@ const sections = [
       <div class="hero-left">
         <p class="hero-heading">Nullius in verba.</p>
         <p class="hero-sub">take no one's word</p>
-        <a href="/about" class="btn btn-outline hero-cta">Join the inquiry</a>
+        <a href="/about" class="btn hero-cta btn-shimmer">Join the inquiry</a>
       </div>
 
       <div class="hero-right">
@@ -56,7 +56,7 @@ const sections = [
       <!-- Sidebar -->
       <aside
         class="content-sidebar"
-        x-data="sectionNav"
+        x-data="magellan"
       >
         <p class="sidebar-heading">On InterEthos</p>
         <p class="sidebar-sub">first-person research</p>
@@ -124,10 +124,83 @@ const sections = [
 
 </BaseLayout>
 
-<!-- Scroll-spy -->
+<!-- Sketch buttons — animated dashed-border trace on hover -->
+<script is:inline>
+  (() => {
+    const createSVG = (width, height, radius) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      svg.setAttributeNS('http://www.w3.org/2000/svg', 'viewBox', `0 0 ${width} ${height}`);
+      rect.setAttribute('x', '0');
+      rect.setAttribute('y', '0');
+      rect.setAttribute('width', '100%');
+      rect.setAttribute('height', '100%');
+      rect.setAttribute('rx', `${radius}`);
+      rect.setAttribute('ry', `${radius}`);
+      rect.setAttribute('pathLength', '10');
+      svg.appendChild(rect);
+      return svg;
+    };
+
+    const initSketchButtons = () => {
+      document.querySelectorAll('.hero-cta').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const href = el.getAttribute('href');
+          el.classList.add('is-pressing');
+          setTimeout(() => window.location.href = href, 150);
+        });
+      });
+
+      document.querySelectorAll('.btn-shimmer').forEach((button) => {
+        // Avoid double-init after view transitions
+        if (button.querySelector('.lines')) return;
+
+        const style = getComputedStyle(button);
+        const lines = document.createElement('div');
+        lines.classList.add('lines');
+
+        const groupTop = document.createElement('div');
+        const groupBottom = document.createElement('div');
+
+        const svg = createSVG(
+          button.offsetWidth,
+          button.offsetHeight,
+          parseInt(style.borderRadius, 10)
+        );
+
+        groupTop.appendChild(svg);
+        groupTop.appendChild(svg.cloneNode(true));
+        groupTop.appendChild(svg.cloneNode(true));
+        groupTop.appendChild(svg.cloneNode(true));
+
+        groupBottom.appendChild(svg.cloneNode(true));
+        groupBottom.appendChild(svg.cloneNode(true));
+        groupBottom.appendChild(svg.cloneNode(true));
+        groupBottom.appendChild(svg.cloneNode(true));
+
+        lines.appendChild(groupTop);
+        lines.appendChild(groupBottom);
+        button.appendChild(lines);
+
+        button.addEventListener('pointerenter', () => {
+          button.classList.add('start');
+        });
+
+        svg.addEventListener('animationend', () => {
+          button.classList.remove('start');
+        });
+      });
+    };
+
+    document.addEventListener('astro:page-load', initSketchButtons);
+  })();
+</script>
+
+<!-- Magellan — scroll-bound section tracker -->
 <script is:inline>
   document.addEventListener('alpine:init', () => {
-    Alpine.data('sectionNav', () => ({
+    Alpine.data('magellan', () => ({
       active: '',
       observer: null,
       init() {
@@ -174,12 +247,24 @@ const sections = [
     background-color: var(--white);
     border-color: var(--white);
     color: var(--bunker);
+    border-radius: 0;
+    font-size: 1rem;
+    padding: 0.75rem;
+    letter-spacing: 0;
+    font-weight: 300;
+    transition: all 250ms ease;
   }
 
   .hero-cta:hover {
-    background-color: var(--geyser);
-    border-color: var(--geyser);
+    background-color: var(--white);
+    border-color: var(--white);
     color: var(--bunker);
+    transform: scale(1.05);
+  }
+
+  .hero-cta.is-pressing {
+    transform: scale(0.90);
+    transition: transform 100ms ease;
   }
 
   .hero-heading {

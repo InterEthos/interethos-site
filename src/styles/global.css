@@ -13,7 +13,7 @@
 
 .grid-bg-mystic {
   background-color: var(--mystic);
-  background-image: var(--grid-bg-large);
+  background-image: url('/grid-bg-large.svg');
   background-repeat: no-repeat;
   background-position: center top;
   background-size: cover;
@@ -145,12 +145,12 @@
 --------------------------------------------------------------------------- */
 
 ::selection {
-  background-color: var(--bunker);
+  background-color: var(--cinnabar);
   color: var(--white);
 }
 
 ::-moz-selection {
-  background-color: var(--bunker);
+  background-color: var(--cinnabar);
   color: var(--white);
 }
 
@@ -353,6 +353,85 @@ p+p {
 .btn-ghost:hover {
   background-color: var(--mystic);
   color: var(--bunker);
+}
+
+/* Sketch — animated dashed-border trace on hover.
+   Injects layered SVG rect outlines (sharp + blurred glow) that
+   animate around the button perimeter and fade out. JS-initialised. */
+.btn-shimmer {
+  position: relative;
+  overflow: visible;
+}
+
+.btn-shimmer .lines {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  z-index: 1;
+  clip-path: inset(-0.75rem);
+}
+
+.btn-shimmer .lines>div {
+  position: absolute;
+  inset: 0;
+}
+
+.btn-shimmer .lines>div:last-child {
+  transform: rotate(180deg);
+}
+
+.btn-shimmer .lines>div svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke-width: 2;
+  stroke: #c9e9ff;
+  width: 100%;
+  height: 100%;
+  stroke-dasharray: 2 10;
+  stroke-dashoffset: 14;
+  opacity: 0;
+}
+
+/* Outermost line — slightly lighter, sharp edge */
+.btn-shimmer .lines>div svg:nth-child(1) {
+  stroke: #f8fcff;
+}
+
+/* Glow layers — progressively blurred halos */
+.btn-shimmer .lines>div svg:nth-child(2) {
+  stroke-width: 6;
+  filter: blur(0.5rem);
+}
+
+.btn-shimmer .lines>div svg:nth-child(3) {
+  stroke-width: 5;
+  filter: blur(0.25rem);
+}
+
+.btn-shimmer .lines>div svg:nth-child(4) {
+  stroke-width: 10;
+  filter: blur(0.75rem);
+}
+
+.btn-shimmer.start .lines>div svg {
+  animation: btn-shimmer-stroke 1s linear;
+}
+
+@keyframes btn-shimmer-stroke {
+
+  30%,
+  55% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 4;
+    opacity: 0;
+  }
 }
 
 /* ---------------------------------------------------------------------------
