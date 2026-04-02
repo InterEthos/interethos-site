@@ -22,7 +22,7 @@ const sections = [
 <BaseLayout description={SITE.description} jsonLD={jsonLD}>
 
   <!-- ---------------------------------------------------------------- Hero -->
-  <section class="hero">
+  <section class="hero grid-bg-mystic">
     <div class="hero-inner container">
 
       <div class="hero-left">
@@ -121,37 +121,6 @@ const sections = [
     </div>
   </section>
 
-  <!-- ----------------------------------------------------------- Superfooter -->
-  <section class="superfooter" aria-label="InterEthos at a glance">
-    <div class="container superfooter-inner">
-
-      <div class="superfooter-left">
-        <p class="superfooter-desc">
-          A transdisciplinary research collective examining the interplay between power,
-          culture, and technology on the internet.
-        </p>
-        <p class="superfooter-support">
-          InterEthos Research is proud to support <a href="#" class="superfooter-link">Still Our Internet</a> —
-          an independent nonprofit working at the intersection of digital rights, AI accountability
-          and public-interest technology. InterEthos produces the inquiry. Still Our Internet acts on it.
-        </p>
-        <p class="superfooter-tagline">Nullius in Verba.</p>
-      </div>
-
-      <div class="superfooter-right">
-        <p class="superfooter-lead">
-          Testing frameworks against observable conditions and seeing what they reveal.
-          And what they obscure.
-        </p>
-        <ul class="superfooter-list">
-          <li>First-person infrastructure research</li>
-          <li>Prototype development as a form of argument</li>
-          <li>Transdisciplinary inquiry without institutional allegiance</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
 
 </BaseLayout>
 
@@ -185,7 +154,6 @@ const sections = [
   /* ---- Hero ---------------------------------------------------------------- */
 
   .hero {
-    background-color: var(--mystic);
     border-bottom: var(--border-width) solid var(--heather);
     padding-block: var(--space-16);
   }
@@ -198,7 +166,20 @@ const sections = [
   }
 
   .hero-left {
-    padding-top: var(--space-4);
+    align-self: center;
+    transform: translateY(-20%);
+  }
+
+  .hero-cta {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--bunker);
+  }
+
+  .hero-cta:hover {
+    background-color: var(--geyser);
+    border-color: var(--geyser);
+    color: var(--bunker);
   }
 
   .hero-heading {
@@ -369,94 +350,6 @@ const sections = [
     max-width: 52ch;
   }
 
-  /* ---- Superfooter (above site footer) ------------------------------------ */
-
-  .superfooter {
-    background-color: var(--mystic);
-    border-top: var(--border-width) solid var(--heather);
-    padding-block: var(--space-16);
-  }
-
-  .superfooter-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-16);
-    align-items: start;
-  }
-
-  .superfooter-left {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
-
-  .superfooter-desc {
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--bayoux);
-  }
-
-  .superfooter-support {
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--bayoux);
-  }
-
-  .superfooter-link {
-    color: var(--bluewood);
-    text-underline-offset: 0.25rem;
-    transition: color var(--transition-fast);
-  }
-
-  .superfooter-link:hover {
-    color: var(--bunker);
-  }
-
-  .superfooter-tagline {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 1rem + 5vw, 3.5rem);
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.125rem;
-    color: var(--bunker);
-    margin-top: var(--space-8);
-  }
-
-  .superfooter-right {
-    padding-top: var(--space-4);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
-
-  .superfooter-lead {
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
-    color: var(--bunker);
-    max-width: 40ch;
-  }
-
-  .superfooter-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .superfooter-list li {
-    font-size: var(--text-sm);
-    color: var(--bayoux);
-    padding-left: var(--space-4);
-    position: relative;
-  }
-
-  .superfooter-list li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--nepal);
-  }
-
   /* ---- Responsive ---------------------------------------------------------- */
 
   @media (max-width: 64rem) {
@@ -467,8 +360,7 @@ const sections = [
   }
 
   @media (max-width: 48rem) {
-    .hero-inner,
-    .superfooter-inner {
+    .hero-inner {
       grid-template-columns: 1fr;
       gap: var(--space-8);
     }
