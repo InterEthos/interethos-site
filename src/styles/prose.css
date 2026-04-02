@@ -38,19 +38,19 @@
   }
 
   a {
-    color: var(--color-primary);
+    color: var(--bunker);
     text-underline-offset: 0.2em;
   }
 
   a:hover {
-    color: var(--color-primary-h);
+    color: var(--bluewood);
   }
 
   /* ---- Divider ---------------------------------------------------------- */
 
   hr {
     border: none;
-    border-top: var(--border-width) solid var(--color-border);
+    border-top: var(--border-width) solid var(--heather);
     margin-block: var(--space-8);
   }
 
@@ -83,13 +83,13 @@
     height: 5px;
     transform: translateY(-50%);
     border-radius: var(--radius-full);
-    background-color: var(--color-primary);
+    background-color: var(--bunker);
   }
 
   /* Second-level bullets — hollow ring */
   ul li > ul > li::before {
     background-color: transparent;
-    border: var(--border-width) solid var(--color-primary);
+    border: var(--border-width) solid var(--bunker);
   }
 
   ol li {
@@ -105,8 +105,8 @@
   blockquote {
     margin: 0;
     padding-left: 2.25rem;
-    border-left: 4px solid var(--color-border-h);
-    color: var(--color-text-muted);
+    border-left: 4px solid var(--nepal);
+    color: var(--bayoux);
   }
 
   blockquote:not(:first-child) { margin-top: var(--space-8); }
@@ -116,8 +116,8 @@
 
   table {
     width: 100%;
-    border-top: 2px solid var(--color-border);
-    border-bottom: 2px solid var(--color-border);
+    border-top: 2px solid var(--heather);
+    border-bottom: 2px solid var(--heather);
     margin-bottom: var(--space-5);
     border-collapse: collapse;
   }
@@ -133,7 +133,7 @@
     font-size: var(--text-sm);
     letter-spacing: var(--tracking-wide);
     padding-top: var(--space-3);
-    color: var(--color-text-muted);
+    color: var(--bayoux);
   }
 
   td {
@@ -141,11 +141,11 @@
   }
 
   thead tr {
-    background-color: var(--color-bg);
+    background-color: var(--white);
   }
 
-  tbody tr:nth-child(odd)  { background-color: var(--color-surface); }
-  tbody tr:nth-child(even) { background-color: var(--color-bg); }
+  tbody tr:nth-child(odd)  { background-color: var(--mystic); }
+  tbody tr:nth-child(even) { background-color: var(--white); }
   tbody tr:last-child td   { padding-bottom: var(--space-3); }
 
   /* ---- Code ------------------------------------------------------------- */
@@ -153,16 +153,16 @@
   code {
     font-family: var(--font-mono);
     font-size: 0.875em;
-    color: var(--color-primary);
-    background-color: var(--color-surface-2);
+    color: var(--bunker);
+    background-color: var(--geyser);
     padding: 0.15em 0.4em;
     border-radius: var(--radius-sm);
     white-space: break-spaces;
   }
 
   pre {
-    background-color: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
+    background-color: var(--mystic);
+    border: var(--border-width) solid var(--heather);
     padding: var(--space-5) var(--space-6);
     margin-bottom: var(--space-5);
     border-radius: var(--radius-lg);
@@ -177,7 +177,7 @@
     padding: 0;
     margin: 0;
     background-color: transparent;
-    color: var(--color-text);
+    color: var(--bunker);
     font-size: inherit;
     border-radius: 0;
   }

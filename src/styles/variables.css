@@ -1,23 +1,26 @@
 :root {
   /* -------------------------------------------------------------------------
-     Colors — dark-first palette
-     Inspired by: near-black bg, warm cream text, cool-dark surfaces
+     Colors
   -------------------------------------------------------------------------- */
-  --color-bg:           #0d0e12;   /* near-black, slight cool tint          */
-  --color-surface:      #14151c;   /* cards, dropdowns — one step up        */
-  --color-surface-2:    #1c1d26;   /* hover states, nested surfaces         */
-  --color-border:       #232430;   /* subtle separator                      */
-  --color-border-h:     #323340;   /* border hover / emphasis               */
+  --white:           #ffffff;
+  --mystic:          #dce4ed;
+  --geyser:          #ccd5e0;
+  --heather:         #b8c8d5;
+  --nepal:           #9aafc0;
 
-  --color-text:         #e2d8ca;   /* warm cream — primary reading text     */
-  --color-text-muted:   #7a7268;   /* secondary labels, metadata            */
-  --color-text-subtle:  #3e3c38;   /* decorative / very low contrast        */
+  --bunker:          #0d1117;
+  --bayoux:          #526475;
+  --bali-hai:        #8fa0b0;
 
-  --color-primary:      #c9a97a;   /* warm amber — links, active, CTA       */
-  --color-primary-h:    #dab98a;   /* hover / lighter amber                 */
-  --color-primary-dim:  #7a6548;   /* subdued amber for borders/accents     */
+  --bluewood:        #2a3a4a;
 
-  --color-error:        #d96060;
+  --mirage:          #1e2a38;
+  --mirage-dark:     #141e28;
+  --link-water:      #e8f0f8;
+  --country-blue:    #7a9ab0;
+  --pickled-blue:    #2e4055;
+
+  --cinnabar:        #c0392b;
 
   /* -------------------------------------------------------------------------
      Typography

@@ -130,7 +130,7 @@ function isActive(href: string): boolean {
 
   .nav-link {
     position: relative;
-    color: var(--color-text-muted);
+    color: var(--bayoux);
     font-size: var(--text-xs);
     font-weight: var(--font-medium);
     letter-spacing: var(--tracking-widest);
@@ -142,7 +142,7 @@ function isActive(href: string): boolean {
 
   .nav-link:hover,
   .nav-link[aria-current='page'] {
-    color: var(--color-primary);
+    color: var(--bunker);
   }
 
   /* Floating indicator — single element that slides between links */
@@ -150,7 +150,7 @@ function isActive(href: string): boolean {
     position: absolute;
     bottom: -2px;
     height: 2px;
-    background: var(--color-primary);
+    background: var(--bunker);
     border-radius: var(--radius-full);
     pointer-events: none;
     /* No transition on load — snaps to active link instantly */
@@ -202,13 +202,13 @@ function isActive(href: string): boolean {
       border: none;
       cursor: pointer;
       padding: var(--space-2);
-      color: var(--color-text);
+      color: var(--bunker);
       border-radius: var(--radius-md);
       transition: background-color var(--transition-fast);
     }
 
     .nav-toggle:hover {
-      background-color: var(--color-surface);
+      background-color: var(--mystic);
     }
 
     .nav-menu {
@@ -220,8 +220,8 @@ function isActive(href: string): boolean {
       align-items: flex-start;
       gap: 0;
       min-width: 180px;
-      background: var(--color-surface);
-      border: var(--border-width) solid var(--color-border);
+      background: var(--mystic);
+      border: var(--border-width) solid var(--heather);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
       padding-block: var(--space-2);
@@ -242,8 +242,8 @@ function isActive(href: string): boolean {
     }
 
     .nav-link[aria-current='page'] {
-      background-color: var(--color-surface-2);
-      color: var(--color-text);
+      background-color: var(--geyser);
+      color: var(--bunker);
     }
 
     .nav-indicator {
