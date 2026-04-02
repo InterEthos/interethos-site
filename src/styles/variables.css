@@ -23,11 +23,11 @@
      Typography
   -------------------------------------------------------------------------- */
 
-  /* Replace with @font-face stack in global.css when using self-hosted fonts */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-               Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo,
-               Consolas, 'DejaVu Sans Mono', monospace;
+  --font-sans:    'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont,
+                 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-display: 'Gaisyr', Georgia, serif; /* swap in once webfonts arrive */
+  --font-mono:    ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo,
+                 Consolas, 'DejaVu Sans Mono', monospace;
 
   /* Fluid type scale */
   --text-xs:   clamp(0.75rem,  0.72rem + 0.14vw, 0.875rem);
