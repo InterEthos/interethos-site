@@ -1,7 +1,19 @@
 ---
-import Nav from './Nav.astro';
-import { SITE } from '../config/site';
+import Nav from "./Nav.astro";
+import { SITE } from "../config/site";
 ---
+
+<script is:inline>
+  const initScrollBorder = () => {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    const update = () =>
+      header.classList.toggle("is-scrolled", window.scrollY > 0);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  };
+  document.addEventListener("astro:page-load", initScrollBorder);
+</script>
 
 <header class="site-header grid-bg-mystic" role="banner">
   <div class="container header-inner">
@@ -17,28 +29,39 @@ import { SITE } from '../config/site';
     position: sticky;
     top: 0;
     height: var(--header-height);
-    border-bottom: var(--border-width) solid var(--heather);
     z-index: var(--z-header);
+    border-bottom: var(--border-width) solid transparent;
+    transition: border-color var(--transition-fast);
+    overflow: visible;
+  }
+
+  .site-header.is-scrolled {
+    border-color: var(--heather);
   }
 
   .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: end;
     height: 100%;
   }
 
   .site-logo {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: var(--text-xl);
+    font-size: var(--text-2xl);
+    letter-spacing: var(--tracking-normal);
     color: var(--bunker);
     text-decoration: none;
     letter-spacing: -0.125rem;
-    transition: color var(--transition-fast);
+    padding-bottom: 1.25rem;
+    transform: translateY(0.25rem) scale(1.2);
+    transform-origin: left bottom;
+    transition: all 250ms ease;
   }
 
   .site-logo:hover {
     color: var(--bluewood);
+    letter-spacing: var(--tracking-tight);
   }
 </style>

@@ -26,7 +26,7 @@ const sections = [
     <div class="hero-inner container">
 
       <div class="hero-left">
-        <p class="hero-heading">Nullius in verba.</p>
+        <h1 class="hero-heading">Nullius in verba.</h1>
         <p class="hero-sub">take no one's word</p>
         <a href="/about" class="btn hero-cta btn-shimmer">Join the inquiry</a>
       </div>
@@ -229,11 +229,12 @@ const sections = [
   .hero {
     border-bottom: var(--border-width) solid var(--heather);
     padding-block: var(--space-16);
+    background-position: center calc(-1 * var(--header-height));
   }
 
   .hero-inner {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 5fr 7fr;
     gap: var(--space-16);
     align-items: start;
   }
@@ -269,7 +270,7 @@ const sections = [
 
   .hero-heading {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 1rem + 5vw, 3.5rem);
+    font-size: clamp(1.5rem, 0.75rem + 3vw, 2.5rem);
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.125rem;
@@ -279,8 +280,8 @@ const sections = [
 
   .hero-sub {
     font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1rem, 0.5rem + 2.5vw, 1.75rem);
+    font-style: normal;
+    font-size: clamp(0.875rem, 0.5rem + 1.25vw, 1.25rem);
     font-weight: 400;
     color: var(--bayoux);
     margin-bottom: var(--space-8);
@@ -289,21 +290,25 @@ const sections = [
   .hero-right {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
   }
 
   .hero-desc {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 0.75rem + 2.5vw, 1.875rem);
+    font-size: clamp(1.125rem, 1rem + 1vw, 1.625rem);
     font-weight: 400;
     line-height: var(--leading-snug);
     color: var(--bunker);
+    margin: 1rem 0 4rem 0;
   }
 
   .hero-body {
     font-size: var(--text-base);
     line-height: var(--leading-relaxed);
-    color: var(--bayoux);
+    color: var(--pickled-blue);
+  }
+
+  .hero-body + .hero-body {
+    margin-top: 1rem;
   }
 
   /* ---- Content ------------------------------------------------------------- */

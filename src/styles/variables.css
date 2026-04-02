@@ -16,7 +16,7 @@
 
    --mirage: #1e2a38;
    --mirage-dark: #141e28;
-   --link-water: #e8f0f8;
+   --link-water: #e3eaf4;
    --country-blue: #7a9ab0;
    --pickled-blue: #2e4055;
 
@@ -82,7 +82,7 @@
   -------------------------------------------------------------------------- */
    --container-width: 1200px;
    --container-padding: clamp(1rem, 5vw, 2rem);
-   --header-height: 4rem;
+   --header-height: 6rem;
 
    /* -------------------------------------------------------------------------
      Breakpoints — use in media queries as: @media (min-width: 480px) { … }
