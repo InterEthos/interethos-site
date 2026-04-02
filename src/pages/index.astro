@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
 
-// Schema appears on every home page
 const jsonLD = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -12,47 +11,52 @@ const jsonLD = {
 };
 ---
 
-<!--
-  Home page: title is intentionally omitted so the <title> renders as just
-  the site name ("Site Name") rather than "Home - Site Name".
--->
-<BaseLayout
-  description={SITE.description}
-  jsonLD={jsonLD}
->
+<BaseLayout description={SITE.description} jsonLD={jsonLD}>
 
   <section class="hero">
-    <div class="container">
-      <h1>{SITE.name}</h1>
-      <p class="hero-tagline">{SITE.tagline}</p>
-      <div class="hero-actions">
-        <a href="#" class="btn btn-primary magnify-onhover">Get started</a>
-        <a href="#" class="btn btn-outline magnify-onhover">Learn more</a>
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <p class="hero-heading">Nullius in verba.</p>
+        <p class="hero-sub">Take no one's word.</p>
+      </div>
+      <div class="hero-right">
+        <p class="hero-desc">{SITE.description}</p>
+        <p class="hero-secondary">
+          We test frameworks against observable conditions — examining what they reveal
+          and what they obscure.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Example of Alpine.js interactivity with minimal footprint -->
-  <section class="demo-section">
+  <section class="statement">
     <div class="container">
-      <div class="demo-card" x-data="{ count: 0 }">
-        <p>Alpine demo</p>
-        <div class="counter">
-          <button
-            class="btn btn-outline"
-            @click="count--"
-            :disabled="count <= 0"
-            aria-label="Decrement"
-            data-tooltip="Decrement"
-          >−</button>
-          <output x-text="count" aria-live="polite" aria-atomic="true">0</output>
-          <button
-            class="btn btn-outline"
-            @click="count++"
-            aria-label="Increment"
-            data-tooltip="Increment"
-          >+</button>
-        </div>
+      <blockquote class="statement-text">
+        Knowledge earns its place through evidence.<br />
+        Not through who holds it.
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="areas">
+    <div class="container">
+      <h2 class="areas-label">Lines of inquiry</h2>
+      <div class="areas-grid">
+        <a href="/research" class="area-card">
+          <span class="area-index">01</span>
+          <span class="area-title">Power &amp; legitimacy</span>
+          <span class="area-desc">How does the internet produce the conditions of its own legitimacy?</span>
+        </a>
+        <a href="/research" class="area-card">
+          <span class="area-index">02</span>
+          <span class="area-title">Culture &amp; normativity</span>
+          <span class="area-desc">What assumptions about human behaviour are baked into digital infrastructure?</span>
+        </a>
+        <a href="/research" class="area-card">
+          <span class="area-index">03</span>
+          <span class="area-title">Technology &amp; governance</span>
+          <span class="area-desc">Where do technical decisions become political ones — and who notices?</span>
+        </a>
       </div>
     </div>
   </section>
@@ -60,57 +64,155 @@ const jsonLD = {
 </BaseLayout>
 
 <style>
+  /* ---- Hero ---------------------------------------------------------------- */
+
   .hero {
     padding-block: var(--space-24);
-    text-align: center;
+    border-bottom: var(--border-width) solid var(--color-border);
   }
 
-  .hero h1 {
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .hero-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.75rem + 3.75vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.125rem;
+    color: var(--color-text);
     margin-bottom: var(--space-4);
   }
 
-  .hero-tagline {
-    font-size: var(--text-xl);
+  .hero-sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.25rem, 0.875rem + 1.875vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.125;
+    color: var(--color-primary);
+  }
+
+  .hero-right {
+    padding-top: var(--space-2);
+  }
+
+  .hero-desc {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-secondary {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
     color: var(--color-text-muted);
-    max-width: 40ch;
-    margin-inline: auto;
   }
 
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
+  /* ---- Statement ----------------------------------------------------------- */
+
+  .statement {
+    padding-block: var(--space-20);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .statement-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
+    font-weight: 400;
+    line-height: var(--leading-snug);
+    letter-spacing: -0.125rem;
+    color: var(--color-text);
+    max-width: 28rem;
+    border-left: 0.25rem solid var(--color-primary);
+    padding-left: var(--space-8);
+    margin: 0;
+  }
+
+  /* ---- Areas --------------------------------------------------------------- */
+
+  .areas {
+    padding-block: var(--space-20);
+  }
+
+  .areas-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+  }
+
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-4);
-    margin-top: var(--space-8);
   }
 
-  .demo-section {
-    padding-block: var(--space-16);
-    border-top: var(--border-width) solid var(--color-border);
-  }
-
-  .demo-card {
-    display: inline-flex;
+  .area-card {
+    display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    align-items: center;
+    gap: var(--space-3);
     padding: var(--space-8);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-xl);
     background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
   }
 
-  .counter {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
+  .area-card:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-border-h);
   }
 
-  .counter output {
-    font-size: var(--text-2xl);
-    font-weight: var(--font-bold);
-    min-width: 3ch;
-    text-align: center;
+  .area-index {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-primary);
+  }
+
+  .area-title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 400;
+    color: var(--color-text);
+    line-height: var(--leading-snug);
+  }
+
+  .area-desc {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-muted);
+  }
+
+  /* ---- Responsive ---------------------------------------------------------- */
+
+  @media (max-width: 48rem) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .areas-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 64rem) {
+    .areas-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 </style>

@@ -168,7 +168,7 @@ main {
 
 a {
   color: var(--color-primary);
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25rem;
   transition: color var(--transition-fast);
 }
 
