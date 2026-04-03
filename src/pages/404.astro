@@ -7,14 +7,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="The page you were looking for could not be found."
   noindex={true}
 >
-  <section class="error-page">
+  <section class="error-page grid-bg-mystic">
     <div class="container">
       <p class="error-code" aria-hidden="true">404</p>
       <h1>Page not found</h1>
       <p class="error-message">
         Sorry, we couldn't find what you were looking for.
       </p>
-      <a href="/" class="btn btn-primary magnify-onhover">Go home</a>
+      <a href="/" class="btn hero-cta btn-shimmer">Go home</a>
     </div>
   </section>
 </BaseLayout>
@@ -24,7 +24,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--mystic);
+    border-bottom: var(--border-width) solid var(--heather);
     padding-block: var(--space-24);
     text-align: center;
   }
@@ -37,13 +37,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .error-code {
+    font-family: var(--font-display);
     font-size: clamp(5rem, 20vw, 10rem);
-    font-weight: var(--font-bold);
+    font-weight: 400;
     line-height: 1;
     color: var(--heather);
-    letter-spacing: -0.04em;
+    letter-spacing: -0.125rem;
     -webkit-user-select: none;
     user-select: none;
+  }
+
+  .error-page h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.125rem;
   }
 
   .error-message {

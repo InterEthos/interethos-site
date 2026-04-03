@@ -4,10 +4,8 @@ import { SITE } from '../config/site';
 const year = new Date().getFullYear();
 
 const footerLinks = [
-  { label: 'About',      href: '/about'      },
-  { label: 'Research',   href: '/research'   },
-  { label: 'Contribute', href: '/contribute' },
-  { label: 'Privacy',    href: '/privacy'    },
+  { label: 'Privacy', href: '/privacy'                              },
+  { label: 'Github',  href: 'https://github.com/interethos', external: true },
 ];
 ---
 
@@ -22,7 +20,7 @@ const footerLinks = [
           culture, and technology on the internet.
         </p>
         <p class="superfooter-support">
-          InterEthos Research is proud to support <a href="#" class="superfooter-link">Still Our Internet</a> —
+          InterEthos Research is proud to support <a href="https://stillourinternet.org" class="superfooter-link" target="_blank" rel="noopener noreferrer">Still Our Internet</a> —
           an independent nonprofit working at the intersection of digital rights, AI accountability
           and public-interest technology. InterEthos produces the inquiry. Still Our Internet acts on it.
         </p>
@@ -32,7 +30,7 @@ const footerLinks = [
       <div class="superfooter-right">
         <p class="superfooter-lead">
           Testing frameworks against observable conditions and seeing what they reveal.
-          And what they obscure.
+          And what they <em>obscure</em>.
         </p>
         <ul class="superfooter-list">
           <li>First-person infrastructure research</li>
@@ -54,8 +52,14 @@ const footerLinks = [
 
     <nav class="footer-nav" aria-label="Footer navigation">
       <ul role="list">
-        {footerLinks.map(({ label, href }) => (
-          <li><a href={href}>{label}</a></li>
+        {footerLinks.map(({ label, href, external }) => (
+          <li>
+            <a
+              href={href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+            >{label}</a>
+          </li>
         ))}
       </ul>
     </nav>
@@ -125,7 +129,7 @@ const footerLinks = [
 
   .superfooter-inner {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 5fr 7fr;
     gap: var(--space-16);
     align-items: start;
   }
@@ -134,28 +138,31 @@ const footerLinks = [
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
+    padding-top: var(--space-4);
   }
 
   .superfooter-desc,
   .superfooter-support {
     font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
-    color: var(--bayoux);
+    color: var(--bunker);
   }
 
   .superfooter-link {
-    color: var(--bluewood);
-    text-underline-offset: 0.25rem;
-    transition: color var(--transition-fast);
+    color: var(--mirage-dark);
+    text-decoration: none;
+    border-bottom: var(--border-width) solid var(--mirage-dark);
+    transition: color var(--transition-fast), border-bottom-color var(--transition-fast);
   }
 
   .superfooter-link:hover {
-    color: var(--bunker);
+    color: var(--bluewood);
+    border-bottom-color: var(--bluewood);
   }
 
   .superfooter-tagline {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 1rem + 5vw, 3.5rem);
+    font-size: clamp(1.25rem, 0.75rem + 2vw, 2rem);
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.125rem;
@@ -171,31 +178,35 @@ const footerLinks = [
   }
 
   .superfooter-lead {
+    font-family: var(--font-display);
     font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
+    line-height: var(--leading-snug);
     color: var(--bunker);
-    max-width: 40ch;
+    max-width: 36ch;
   }
 
   .superfooter-list {
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+    padding-left: 0;
   }
 
   .superfooter-list li {
     font-size: var(--text-sm);
-    color: var(--bayoux);
-    padding-left: var(--space-4);
+    color: var(--bunker);
+    padding-left: 2rem;
     position: relative;
+    margin-bottom: var(--space-2);
+  }
+
+  .superfooter-list li:last-child {
+    margin-bottom: 0;
   }
 
   .superfooter-list li::before {
     content: '—';
     position: absolute;
     left: 0;
-    color: var(--nepal);
+    color: var(--bunker);
   }
 
   /* ---- Responsive ---------------------------------------------------------- */

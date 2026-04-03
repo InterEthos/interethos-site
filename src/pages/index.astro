@@ -50,7 +50,7 @@ const sections = [
   </section>
 
   <!-- ----------------------------------------------------------- Content -->
-  <section class="content-section">
+  <section class="content-section" id="about">
     <div class="content-inner container">
 
       <!-- Sidebar -->
@@ -75,7 +75,7 @@ const sections = [
 
         <div class="sidebar-links">
           <a href="/research" class="sidebar-ext">Research ↗</a>
-          <a href="#" class="sidebar-ext">Still Our Internet ↗</a>
+          <a href="https://stillourinternet.org" class="sidebar-ext" target="_blank" rel="noopener noreferrer">Still Our Internet ↗</a>
         </div>
       </aside>
 
@@ -124,104 +124,6 @@ const sections = [
 
 </BaseLayout>
 
-<!-- Sketch buttons — animated dashed-border trace on hover -->
-<script is:inline>
-  (() => {
-    const createSVG = (width, height, radius) => {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      svg.setAttributeNS('http://www.w3.org/2000/svg', 'viewBox', `0 0 ${width} ${height}`);
-      rect.setAttribute('x', '0');
-      rect.setAttribute('y', '0');
-      rect.setAttribute('width', '100%');
-      rect.setAttribute('height', '100%');
-      rect.setAttribute('rx', `${radius}`);
-      rect.setAttribute('ry', `${radius}`);
-      rect.setAttribute('pathLength', '10');
-      svg.appendChild(rect);
-      return svg;
-    };
-
-    const initSketchButtons = () => {
-      document.querySelectorAll('.hero-cta').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          const href = el.getAttribute('href');
-          el.classList.add('is-pressing');
-          setTimeout(() => window.location.href = href, 150);
-        });
-      });
-
-      document.querySelectorAll('.btn-shimmer').forEach((button) => {
-        // Avoid double-init after view transitions
-        if (button.querySelector('.lines')) return;
-
-        const style = getComputedStyle(button);
-        const lines = document.createElement('div');
-        lines.classList.add('lines');
-
-        const groupTop = document.createElement('div');
-        const groupBottom = document.createElement('div');
-
-        const svg = createSVG(
-          button.offsetWidth,
-          button.offsetHeight,
-          parseInt(style.borderRadius, 10)
-        );
-
-        groupTop.appendChild(svg);
-        groupTop.appendChild(svg.cloneNode(true));
-        groupTop.appendChild(svg.cloneNode(true));
-        groupTop.appendChild(svg.cloneNode(true));
-
-        groupBottom.appendChild(svg.cloneNode(true));
-        groupBottom.appendChild(svg.cloneNode(true));
-        groupBottom.appendChild(svg.cloneNode(true));
-        groupBottom.appendChild(svg.cloneNode(true));
-
-        lines.appendChild(groupTop);
-        lines.appendChild(groupBottom);
-        button.appendChild(lines);
-
-        button.addEventListener('pointerenter', () => {
-          button.classList.add('start');
-        });
-
-        svg.addEventListener('animationend', () => {
-          button.classList.remove('start');
-        });
-      });
-    };
-
-    document.addEventListener('astro:page-load', initSketchButtons);
-  })();
-</script>
-
-<!-- Magellan — scroll-bound section tracker -->
-<script is:inline>
-  document.addEventListener('alpine:init', () => {
-    Alpine.data('magellan', () => ({
-      active: '',
-      observer: null,
-      init() {
-        const ids = ['collective', 'inquiry', 'methodology', 'outputs', 'direction'];
-        this.observer = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) this.active = e.target.id;
-            }
-          },
-          { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
-        );
-        ids.forEach(id => {
-          const el = document.getElementById(id);
-          if (el) this.observer.observe(el);
-        });
-      },
-      destroy() { this.observer?.disconnect(); },
-    }));
-  });
-</script>
 
 <style>
   /* ---- Hero ---------------------------------------------------------------- */
@@ -242,30 +144,6 @@ const sections = [
   .hero-left {
     align-self: center;
     transform: translateY(-20%);
-  }
-
-  .hero-cta {
-    background-color: var(--white);
-    border-color: var(--white);
-    color: var(--bunker);
-    border-radius: 0;
-    font-size: 1rem;
-    padding: 0.75rem;
-    letter-spacing: 0;
-    font-weight: 300;
-    transition: all 250ms ease;
-  }
-
-  .hero-cta:hover {
-    background-color: var(--white);
-    border-color: var(--white);
-    color: var(--bunker);
-    transform: scale(1.05);
-  }
-
-  .hero-cta.is-pressing {
-    transform: scale(0.90);
-    transition: transform 100ms ease;
   }
 
   .hero-heading {
@@ -433,10 +311,10 @@ const sections = [
     font-style: italic;
     font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
-    color: var(--bayoux);
-    border-left: 0.125rem solid var(--nepal);
-    padding-left: var(--space-4);
-    margin: var(--space-2) 0;
+    color: var(--mirage);
+    border-left: 0.25rem solid var(--white);
+    padding: 0 var(--space-8) 0 var(--space-8);
+    margin: var(--space-8) 0;
     max-width: 52ch;
   }
 

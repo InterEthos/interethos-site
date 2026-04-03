@@ -8,7 +8,12 @@
 
   /* ---- Headings --------------------------------------------------------- */
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     margin-bottom: var(--space-5);
   }
 
@@ -22,14 +27,20 @@
   }
 
   /* Heading immediately followed by a list needs a little more room */
-  h1 + ul, h1 + ol,
-  h2 + ul, h2 + ol,
-  h3 + ul, h3 + ol,
-  h4 + ul, h4 + ol {
+  h1+ul,
+  h1+ol,
+  h2+ul,
+  h2+ol,
+  h3+ul,
+  h3+ol,
+  h4+ul,
+  h4+ol {
     margin-top: var(--space-6);
   }
 
-  h1 { margin-bottom: var(--space-10); }
+  h1 {
+    margin-bottom: var(--space-10);
+  }
 
   /* ---- Body text -------------------------------------------------------- */
 
@@ -38,12 +49,8 @@
   }
 
   a {
-    color: var(--bunker);
-    text-underline-offset: 0.2em;
-  }
-
-  a:hover {
-    color: var(--bluewood);
+    color: var(--mirage-dark);
+    text-decoration: none;
   }
 
   /* ---- Divider ---------------------------------------------------------- */
@@ -56,7 +63,8 @@
 
   /* ---- Lists ------------------------------------------------------------ */
 
-  ul, ol {
+  ul,
+  ol {
     padding-left: var(--space-6);
   }
 
@@ -65,29 +73,23 @@
     margin-bottom: var(--space-4);
   }
 
-  /* Custom bullet — small dot via pseudo-element, no native marker */
+  /* Custom bullet — em dash via pseudo-element, no native marker */
   ul li {
     list-style-type: none;
     position: relative;
-    padding-left: 1.375rem;
+    padding-left: 2rem;
     margin: 0;
   }
 
   ul li::before {
-    content: '';
-    display: block;
+    content: '—';
     position: absolute;
-    left: 0.5rem;
-    top: 0.75em;
-    width: 5px;
-    height: 5px;
-    transform: translateY(-50%);
-    border-radius: var(--radius-full);
-    background-color: var(--bunker);
+    left: 0;
+    color: var(--bunker);
   }
 
-  /* Second-level bullets — hollow ring */
-  ul li > ul > li::before {
+  /* Second-level bullets — hollow square */
+  ul li>ul>li::before {
     background-color: transparent;
     border: var(--border-width) solid var(--bunker);
   }
@@ -96,21 +98,29 @@
     list-style-type: decimal;
   }
 
-  li > ul {
+  li>ul {
     margin-top: 0;
   }
 
   /* ---- Blockquote ------------------------------------------------------- */
 
   blockquote {
-    margin: 0;
-    padding-left: 2.25rem;
-    border-left: 4px solid var(--nepal);
-    color: var(--bayoux);
+    font-style: italic;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    margin: var(--space-8) 0;
+    color: var(--mirage);
+    padding: 0 var(--space-8) 0 var(--space-8);
+    border-left: 0.25rem solid var(--white);
   }
 
-  blockquote:not(:first-child) { margin-top: var(--space-8); }
-  blockquote:not(:last-child)  { margin-bottom: var(--space-8); }
+  blockquote:not(:first-child) {
+    margin-top: var(--space-8);
+  }
+
+  blockquote:not(:last-child) {
+    margin-bottom: var(--space-8);
+  }
 
   /* ---- Tables ----------------------------------------------------------- */
 
@@ -144,9 +154,17 @@
     background-color: var(--white);
   }
 
-  tbody tr:nth-child(odd)  { background-color: var(--mystic); }
-  tbody tr:nth-child(even) { background-color: var(--white); }
-  tbody tr:last-child td   { padding-bottom: var(--space-3); }
+  tbody tr:nth-child(odd) {
+    background-color: var(--mystic);
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: var(--white);
+  }
+
+  tbody tr:last-child td {
+    padding-bottom: var(--space-3);
+  }
 
   /* ---- Code ------------------------------------------------------------- */
 

@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Research"
+  description="Research from InterEthos — this section is still in progress."
+>
+  <section class="wip-page grid-bg-mystic">
+    <div class="container">
+      <p class="wip-code" aria-hidden="true">WIP</p>
+      <h1>Work In Progress</h1>
+      <p class="wip-message">
+        We're still working on this, and we're excited to show you when it's ready
+      </p>
+      <a href="/" class="btn hero-cta btn-shimmer">Back to home</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wip-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: var(--border-width) solid var(--heather);
+    padding-block: var(--space-24);
+    text-align: center;
+  }
+
+  .wip-page .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .wip-code {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 20vw, 10rem);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--heather);
+    letter-spacing: -0.125rem;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .wip-page h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.125rem;
+  }
+
+  .wip-message {
+    color: var(--bayoux);
+    max-width: 40ch;
+  }
+</style>

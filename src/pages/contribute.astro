@@ -1,0 +1,343 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../config/site";
+
+const sections = [
+  { id: 'participation', label: 'The nature of participation' },
+  { id: 'belonging',     label: 'On who belongs here'         },
+  { id: 'inquiry',       label: 'On current inquiry'          },
+  { id: 'finding',       label: 'On finding us'               },
+];
+---
+
+<BaseLayout
+  title="Contribute"
+  description="Join the InterEthos research collective."
+>
+  <section class="hero grid-bg-mystic">
+    <div class="hero-inner container">
+      <div class="hero-left">
+        <h1 class="hero-heading">Contribute</h1>
+        <p class="hero-sub">join the inquiry</p>
+        <a href="#contribute-content" class="btn hero-cta btn-shimmer"
+          >Bring your questions</a
+        >
+      </div>
+
+      <div class="hero-right">
+        <p class="hero-desc">
+          InterEthos is assembling its first cohort of contributors.
+        </p>
+        <p class="hero-body">
+          We are looking for people whose thinking doesn't fit neatly into a
+          single discipline — researchers who build, builders who theorize,
+          lawyers who design, designers who govern, writers who code,
+          technologists who ask philosophical questions about what they've made.
+        </p>
+        <blockquote class="content-quote">
+          The qualification is not a credential. It is the quality of the
+          questions you bring and your willingness to follow them wherever they
+          lead.
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- Content -->
+  <section class="content-section">
+    <div class="content-inner container">
+
+      <!-- Sidebar -->
+      <aside class="content-sidebar" x-data="magellanContribute">
+        <p class="sidebar-heading">On contributing</p>
+        <p class="sidebar-sub">join the inquiry</p>
+
+        <nav class="sidebar-nav" aria-label="Page sections">
+          <a href="#participation" class="sidebar-link" :class="{ 'is-active': active === 'participation' }">The nature of participation</a>
+          <a href="#belonging"     class="sidebar-link" :class="{ 'is-active': active === 'belonging' }">On who belongs here</a>
+          <a href="#inquiry"       class="sidebar-link" :class="{ 'is-active': active === 'inquiry' }">On current inquiry</a>
+          <a href="#finding"       class="sidebar-link" :class="{ 'is-active': active === 'finding' }">On finding us</a>
+        </nav>
+
+        <div class="sidebar-links">
+          <a href="/research" class="sidebar-ext">Research ↗</a>
+          <a href="https://stillourinternet.org" class="sidebar-ext" target="_blank" rel="noopener noreferrer">Still Our Internet ↗</a>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="content-main">
+
+        <div class="content-block" id="participation">
+          <h2 class="content-heading">The nature of participation</h2>
+          <p>Contributing to InterEthos is <em>not</em> membership. There are no profiles, no retention metrics, no engagement scores. What holds the collective together is shared orientation toward questions that don't have institutional homes yet.</p>
+          <p>At this stage contributing might mean co-authoring a research essay. Developing a prototype as a form of argument. Bringing a theoretical instrument from your discipline to a problem another contributor has identified. Reviewing work in progress. Or simply being a part of the discourse. We can schedule meetings (virtual and in-person) but most of our comms will be async.</p>
+          <p>The work is collective. The credit is distributed. The findings are designed to travel.</p>
+        </div>
+
+        <div class="content-block" id="belonging">
+          <h2 class="content-heading">On who belongs here</h2>
+          <p>We are particularly interested in people with direct experience inside the systems we study — people who have built platforms, designed infrastructure, written governance frameworks, shipped products, run communities, or made decisions about how digital systems work and for whom.</p>
+          <p>We are also interested in people who study these systems from the outside — anthropologists, legal scholars, historians, philosophers, policy researchers — whose frameworks illuminate what first-person experience alone cannot see.</p>
+          <p>And we are interested in people who don't fit either category but have something serious to contribute to the questions we're asking.</p>
+        </div>
+
+        <div class="content-block" id="inquiry">
+          <h2 class="content-heading">On current inquiry</h2>
+          <p>Our current research includes <em>Razorblade</em> — a study of one hundred randomized platform abuse reports examined through the lens of Hanlon's razor, mapping the language of harm reporting, the perception of intent, and the gap between what platforms claim their processes are and what users experience them to be.</p>
+          <p>We are also developing the theoretical framework of <em>Loop Legitimation</em> — the mechanism by which digital systems produce the conditions of their own acceptance — and the research program that will test, extend and complicate it.</p>
+        </div>
+
+        <div class="content-block" id="finding">
+          <h2 class="content-heading">On finding us</h2>
+          <p>We are not building a community. We are building a body of work. The network forms around that, among people who find it useful.</p>
+          <p>If the questions we're asking are questions you've been asking — and you want to think about them with people who have been inside what they're studying — we'd like to hear from you.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .hero {
+    border-bottom: var(--border-width) solid var(--heather);
+    padding-block: var(--space-16);
+    background-position: center calc(-1 * var(--header-height));
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .hero-left {
+    align-self: center;
+    transform: translateY(-20%);
+  }
+
+  .hero-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 0.75rem + 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.125rem;
+    color: var(--bunker);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-sub {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-size: clamp(0.875rem, 0.5rem + 1.25vw, 1.25rem);
+    font-weight: 400;
+    color: var(--bayoux);
+    margin-bottom: var(--space-8);
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-desc {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1rem + 1vw, 1.625rem);
+    font-weight: 400;
+    line-height: var(--leading-snug);
+    color: var(--bunker);
+    margin: 1rem 0 4rem 0;
+  }
+
+  .hero-body {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--pickled-blue);
+  }
+
+  .hero-right blockquote {
+    font-style: italic;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    margin: var(--space-8) 0;
+    color: var(--mirage);
+    padding: 0 var(--space-8) 0 var(--space-8);
+    border-left: 0.25rem solid var(--white);
+  }
+
+  /* ---- Content ------------------------------------------------------------- */
+
+  .content-section {
+    background-color: var(--mystic);
+    border-bottom: var(--border-width) solid var(--heather);
+    padding-block: var(--space-16);
+  }
+
+  .content-inner {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .content-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-8));
+  }
+
+  .sidebar-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 400;
+    color: var(--bunker);
+    margin-bottom: var(--space-1);
+  }
+
+  .sidebar-sub {
+    font-style: italic;
+    font-size: var(--text-sm);
+    color: var(--bayoux);
+    margin-bottom: var(--space-6);
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    border-left: var(--border-width) solid var(--nepal);
+    padding-left: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .sidebar-link {
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+    color: var(--bayoux);
+    text-decoration: none;
+    padding-block: var(--space-2);
+    border-left: 0.125rem solid transparent;
+    margin-left: calc(-1 * var(--space-4) - var(--border-width));
+    padding-left: calc(var(--space-4) - 0.125rem);
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .sidebar-link:hover,
+  .sidebar-link.is-active {
+    color: var(--bunker);
+    border-left-color: var(--bunker);
+  }
+
+  .sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: var(--space-4);
+  }
+
+  .sidebar-ext {
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    color: var(--bunker);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .sidebar-ext:hover {
+    color: var(--bayoux);
+  }
+
+  .content-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-block: var(--space-10);
+    border-bottom: var(--border-width) solid var(--heather);
+  }
+
+  .content-block:first-child {
+    padding-top: 0;
+  }
+
+  .content-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .content-heading {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--bunker);
+  }
+
+  .content-block p {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--bunker);
+    max-width: 68ch;
+  }
+
+
+/* ---- Responsive ---------------------------------------------------------- */
+
+  @media (max-width: 64rem) {
+    .content-inner {
+      grid-template-columns: 11rem 1fr;
+      gap: var(--space-10);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .content-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .content-sidebar {
+      position: static;
+      padding-bottom: var(--space-8);
+      border-bottom: var(--border-width) solid var(--heather);
+      margin-bottom: var(--space-4);
+    }
+
+    .sidebar-nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+      border-left: none;
+      border-top: var(--border-width) solid var(--heather);
+      padding-left: 0;
+      padding-top: var(--space-4);
+    }
+
+    .sidebar-link {
+      border-left: none;
+      border-bottom: 0.125rem solid transparent;
+      margin-left: 0;
+      padding-left: 0;
+      padding-bottom: var(--space-1);
+    }
+
+    .sidebar-link.is-active {
+      border-bottom-color: var(--bunker);
+    }
+
+    .sidebar-links {
+      flex-direction: row;
+      padding-left: 0;
+      margin-top: var(--space-4);
+      gap: var(--space-6);
+    }
+  }
+</style>
+

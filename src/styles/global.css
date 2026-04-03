@@ -188,6 +188,19 @@ a:hover {
   color: var(--bluewood);
 }
 
+/* Inline links inside prose paragraphs */
+p a {
+  color: var(--mirage-dark);
+  text-decoration: none;
+  border-bottom: var(--border-width) solid var(--mirage-dark);
+  transition: color var(--transition-fast), border-bottom-color var(--transition-fast);
+}
+
+p a:hover {
+  color: var(--bluewood);
+  border-bottom-color: var(--bluewood);
+}
+
 /* ---------------------------------------------------------------------------
    Headings
 --------------------------------------------------------------------------- */
@@ -396,12 +409,12 @@ p+p {
   opacity: 0;
 }
 
-/* Outermost line — slightly lighter, sharp edge */
+/* Outermost line, slightly lighter, sharp edge */
 .btn-shimmer .lines>div svg:nth-child(1) {
   stroke: #f8fcff;
 }
 
-/* Glow layers — progressively blurred halos */
+/* Glow layers,progressively blurred halos */
 .btn-shimmer .lines>div svg:nth-child(2) {
   stroke-width: 6;
   filter: blur(0.5rem);
@@ -432,6 +445,31 @@ p+p {
     stroke-dashoffset: 4;
     opacity: 0;
   }
+}
+
+/* Hero / 404 — white pill + shimmer (pairs with .btn .btn-shimmer) */
+.hero-cta {
+  background-color: var(--white);
+  border-color: var(--white);
+  color: var(--bunker);
+  border-radius: 0;
+  font-size: 1rem;
+  padding: 0.75rem;
+  letter-spacing: 0;
+  font-weight: 300;
+  transition: all 250ms ease;
+}
+
+.hero-cta:hover {
+  background-color: var(--white);
+  border-color: var(--white);
+  color: var(--bunker);
+  transform: scale(1.05);
+}
+
+.hero-cta.is-pressing {
+  transform: scale(0.9);
+  transition: transform 100ms ease;
 }
 
 /* ---------------------------------------------------------------------------
@@ -490,8 +528,7 @@ body.no-cursor {
 }
 
 /* ---------------------------------------------------------------------------
-   [data-tooltip] — pure CSS tooltip via data attribute.
-   Usage: <button data-tooltip="Helpful hint">…</button>
+   Other
 --------------------------------------------------------------------------- */
 
 [data-tooltip] {
@@ -558,11 +595,6 @@ body.no-cursor {
   height: 100%;
   border: 0;
 }
-
-/* ---------------------------------------------------------------------------
-   .magnify-onhover — subtle scale on hover.
-   ease-in on enter, ease-out on leave (zero-core convention).
---------------------------------------------------------------------------- */
 
 .magnify-onhover {
   transition: transform 250ms ease-out;
