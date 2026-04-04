@@ -1,16 +1,16 @@
 ---
 const navLinks = [
-  { label: 'Home',       href: '/'                              },
-  { label: 'About',      href: '/#about'                        },
-  { label: 'Research',   href: '/research'                      },
-  { label: 'Contribute', href: '/contribute'                     },
-  { label: 'Github',     href: 'https://github.com/interethos', external: true },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/#about" },
+  { label: "Research", href: "/research" },
+  { label: "Contribute", href: "/contribute" },
+  { label: "Github", href: "https://github.com/interethos", external: true },
 ];
 
 const { pathname } = Astro.url;
 
 function isActive(href: string): boolean {
-  return href === '/' ? pathname === '/' : pathname.startsWith(href);
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 ---
 
@@ -22,7 +22,6 @@ function isActive(href: string): boolean {
   - Transition is disabled on init so the indicator doesn't slide in from 0,0
 -->
 <nav class="site-nav" aria-label="Main navigation" x-data="siteNav">
-
   <button
     class="nav-toggle"
     :class="{ 'is-open': open }"
@@ -48,30 +47,30 @@ function isActive(href: string): boolean {
     @keydown.escape="open = false"
     @mouseleave="reset()"
   >
-    {navLinks.map(({ label, href, external }) => (
-      <li>
-        <a
-          href={href}
-          class="nav-link"
-          aria-current={isActive(href) ? 'page' : undefined}
-          target={external ? '_blank' : undefined}
-          rel={external ? 'noopener noreferrer' : undefined}
-          @mouseenter="move($el)"
-          @focus="move($el)"
-        >
-          {label}
-        </a>
-      </li>
-    ))}
+    {
+      navLinks.map(({ label, href, external }) => (
+        <li>
+          <a
+            href={href}
+            class="nav-link"
+            aria-current={isActive(href) ? "page" : undefined}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
+            @mouseenter="move($el)"
+            @focus="move($el)"
+          >
+            {label}
+          </a>
+        </li>
+      ))
+    }
 
     <span
       class="nav-indicator"
       :class="{ 'is-ready': ready }"
       :style="`left: ${left}px; width: ${width}px`"
-      aria-hidden="true"
-    ></span>
+      aria-hidden="true"></span>
   </ul>
-
 </nav>
 
 <!--
@@ -79,10 +78,10 @@ function isActive(href: string): boolean {
   alpine:init to register the component before Alpine processes the DOM.
 -->
 <script is:inline>
-  document.addEventListener('alpine:init', () => {
-    Alpine.data('siteNav', () => ({
-      open:  false,
-      left:  0,
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("siteNav", () => ({
+      open: false,
+      left: 0,
       width: 0,
       ready: false,
 
@@ -91,14 +90,16 @@ function isActive(href: string): boolean {
           const active = this.$refs.menu.querySelector('[aria-current="page"]');
           if (active) this.move(active);
           // Enable transition only after the initial snap
-          setTimeout(() => { this.ready = true; }, 50);
+          setTimeout(() => {
+            this.ready = true;
+          }, 50);
         });
       },
 
       move(el) {
         const menu = this.$refs.menu.getBoundingClientRect();
         const item = el.getBoundingClientRect();
-        this.left  = item.left - menu.left;
+        this.left = item.left - menu.left;
         this.width = item.width;
       },
 
@@ -148,7 +149,7 @@ function isActive(href: string): boolean {
   }
 
   .nav-link:hover,
-  .nav-link[aria-current='page'] {
+  .nav-link[aria-current="page"] {
     color: var(--bunker);
   }
 
@@ -163,7 +164,9 @@ function isActive(href: string): boolean {
   }
 
   .nav-indicator.is-ready {
-    transition: left 250ms ease-out, width 250ms ease-out;
+    transition:
+      left 250ms ease-out,
+      width 250ms ease-out;
   }
 
   /* ---- Hamburger icon -------------------------------------------------- */
@@ -179,11 +182,11 @@ function isActive(href: string): boolean {
     display: block;
     height: 2px;
     background: currentColor;
-    border-radius: var(--radius-full);
+    border-radius: 0;
     transform-origin: center;
     transition:
       transform var(--transition-base),
-      opacity  var(--transition-base);
+      opacity var(--transition-base);
   }
 
   .nav-toggle.is-open .hamburger span:nth-child(1) {
@@ -214,7 +217,7 @@ function isActive(href: string): boolean {
       cursor: pointer;
       padding: var(--space-2);
       color: var(--bunker);
-      border-radius: var(--radius-md);
+      border-radius: 0.125rem;
       transition: background-color var(--transition-fast);
     }
 
@@ -223,7 +226,7 @@ function isActive(href: string): boolean {
     }
 
     .nav-menu {
-      display: none;
+      display: flex;
       position: absolute;
       top: calc(100% + var(--space-3));
       right: 0;
@@ -233,14 +236,23 @@ function isActive(href: string): boolean {
       min-width: 180px;
       background: var(--mystic);
       border: var(--border-width) solid var(--heather);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
+      border-radius: 0.125rem;
+      box-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.12);
       padding-block: var(--space-2);
       z-index: var(--z-above);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        max-height 500ms ease,
+        opacity 500ms ease;
     }
 
     .nav-menu.is-open {
-      display: flex;
+      max-height: 20rem;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .nav-menu li {
@@ -252,7 +264,7 @@ function isActive(href: string): boolean {
       padding: var(--space-3) var(--space-4);
     }
 
-    .nav-link[aria-current='page'] {
+    .nav-link[aria-current="page"] {
       background-color: var(--geyser);
       color: var(--bunker);
     }
