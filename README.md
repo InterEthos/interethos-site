@@ -4,7 +4,7 @@
 
 This is the repository for the InterEthos static site website, visible on [InterEthos.org](https://interethos.org). This site is optimized for performance, a11y, SEO, and a minimal Javascript footprint.
 
-![InterEthos logo](./public/favicon/favicon.png)
+<img alt="InterEthos" src="./public/og-image.png" width="500">
 
 ## Stack
 
