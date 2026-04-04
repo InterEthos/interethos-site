@@ -1,0 +1,42 @@
+meta:
+  title: Contribute
+  description: Join the InterEthos research collective.
+  og_image: /og-image.png
+
+options: null
+
+content:
+  hero_heading: Contribute
+  hero_sub: join the inquiry
+  hero_cta: Bring your questions
+  hero_cta_href: "mailto:admin@interethos.com?subject=Interested%20in%20contributing"
+  hero_desc: InterEthos is assembling its first cohort of contributors.
+  hero_body: "We are looking for people whose thinking doesn't fit neatly into a single discipline — researchers who build, builders who theorize, lawyers who design, designers who govern, writers who code, technologists who ask philosophical questions about what they've made."
+  hero_quote: "The qualification is not a credential. It is the quality of the questions you bring and your willingness to follow them wherever they lead."
+
+  sidebar_heading: On contributing
+  sidebar_sub: join the inquiry
+
+  sections[4]{id,label}:
+    participation,The nature of participation
+    belonging,On who belongs here
+    inquiry,On current inquiry
+    finding,On finding us
+
+  participation_heading: The nature of participation
+  participation_p1: "Contributing to InterEthos is <em>not</em> membership. There are no profiles, no retention metrics, no engagement scores. What holds the collective together is shared orientation toward questions that don't have institutional homes yet."
+  participation_p2: "At this stage contributing might mean co-authoring a research essay. Developing a prototype as a form of argument. Bringing a theoretical instrument from your discipline to a problem another contributor has identified. Reviewing work in progress. Or simply being a part of the discourse. We can schedule meetings (virtual and in-person) but most of our comms will be async."
+  participation_p3: "The work is collective. The credit is distributed. The findings are designed to travel."
+
+  belonging_heading: On who belongs here
+  belonging_p1: "We are particularly interested in people with direct experience inside the systems we study — people who have built platforms, designed infrastructure, written governance frameworks, shipped products, run communities, or made decisions about how digital systems work and for whom."
+  belonging_p2: "We are also interested in people who study these systems from the outside — anthropologists, legal scholars, historians, philosophers, policy researchers — whose frameworks illuminate what first-person experience alone cannot see."
+  belonging_p3: "And we are interested in people who don't fit either category but have something serious to contribute to the questions we're asking."
+
+  inquiry_heading: On current inquiry
+  inquiry_p1: "Our current research includes <em>Razorblade</em> — a study of one hundred randomized platform abuse reports examined through the lens of Hanlon's razor, mapping the language of harm reporting, the perception of intent, and the gap between what platforms claim their processes are and what users experience them to be."
+  inquiry_p2: "We are also developing the theoretical framework of <em>Loop Legitimation</em> — the mechanism by which digital systems produce the conditions of their own acceptance — and the research program that will test, extend and complicate it."
+
+  finding_heading: On finding us
+  finding_p1: We are not building a community. We are building a body of work. The network forms around that, among people who find it useful.
+  finding_p2: "If the questions we're asking are questions you've been asking — and you want to think about them with people who have been inside what they're studying — we'd like to hear from you."

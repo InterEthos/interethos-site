@@ -1,6 +1,6 @@
 ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F38020?style=flat&logo=cloudflare&logoColor=white) ![Alpine.js](https://img.shields.io/badge/Alpine.js-8BC0D0?style=flat&logo=alpinedotjs&logoColor=black) ![Astro](https://img.shields.io/badge/Astro-FF5D01?style=flat&logo=astro&logoColor=white) ![Bun](https://img.shields.io/badge/Bun-000000?style=flat&logo=bun&logoColor=white)
 
-# InterEthos Website
+# InterEthos website
 
 This is the repository for the InterEthos static site website, visible on [InterEthos.org](https://interethos.org). This site is optimized for performance, a11y, SEO, and a minimal Javascript footprint.
 

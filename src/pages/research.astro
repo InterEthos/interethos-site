@@ -1,19 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadPage } from '../lib/content';
+
+const { meta, content } = loadPage('research');
+const c = content as {
+  code: string;
+  heading: string;
+  message: string;
+  cta: string;
+  cta_href: string;
+};
 ---
 
-<BaseLayout
-  title="Research"
-  description="Research from InterEthos — this section is still in progress."
->
+<BaseLayout title={meta.title ?? undefined} description={meta.description}>
   <section class="wip-page grid-bg-mystic">
     <div class="container">
-      <p class="wip-code" aria-hidden="true">WIP</p>
-      <h1>Work In Progress</h1>
-      <p class="wip-message">
-        We're still working on this, and we're excited to show you when it's ready
-      </p>
-      <a href="/" class="btn hero-cta btn-shimmer">Back to home</a>
+      <p class="wip-code" aria-hidden="true">{c.code}</p>
+      <h1>{c.heading}</h1>
+      <p class="wip-message">{c.message}</p>
+      <a href={c.cta_href} class="btn hero-cta btn-shimmer">{c.cta}</a>
     </div>
   </section>
 </BaseLayout>

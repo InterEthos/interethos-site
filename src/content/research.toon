@@ -1,0 +1,13 @@
+meta:
+  title: Research
+  description: "Research from InterEthos — this section is still in progress."
+  og_image: /og-image.png
+
+options: null
+
+content:
+  code: WIP
+  heading: Work In Progress
+  message: "We're still working on this, and we're excited to show you when it's ready."
+  cta: Back to home
+  cta_href: /

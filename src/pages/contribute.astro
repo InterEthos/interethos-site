@@ -1,45 +1,54 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { SITE } from "../config/site";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadPage } from '../lib/content';
 
-const sections = [
-  { id: 'participation', label: 'The nature of participation' },
-  { id: 'belonging',     label: 'On who belongs here'         },
-  { id: 'inquiry',       label: 'On current inquiry'          },
-  { id: 'finding',       label: 'On finding us'               },
-];
+const { meta, content } = loadPage('contribute');
+const c = content as {
+  hero_heading: string;
+  hero_sub: string;
+  hero_cta: string;
+  hero_cta_href: string;
+  hero_desc: string;
+  hero_body: string;
+  hero_quote: string;
+  sidebar_heading: string;
+  sidebar_sub: string;
+  sections: Array<{ id: string; label: string }>;
+  participation_heading: string;
+  participation_p1: string;
+  participation_p2: string;
+  participation_p3: string;
+  belonging_heading: string;
+  belonging_p1: string;
+  belonging_p2: string;
+  belonging_p3: string;
+  inquiry_heading: string;
+  inquiry_p1: string;
+  inquiry_p2: string;
+  finding_heading: string;
+  finding_p1: string;
+  finding_p2: string;
+};
 ---
 
-<BaseLayout
-  title="Contribute"
-  description="Join the InterEthos research collective."
->
+<BaseLayout title={meta.title ?? undefined} description={meta.description}>
+
+  <!-- ---------------------------------------------------------------- Hero -->
   <section class="hero grid-bg-mystic">
     <div class="hero-inner container">
+
       <div class="hero-left">
-        <h1 class="hero-heading">Contribute</h1>
-        <p class="hero-sub">join the inquiry</p>
-        <a href="mailto:admin@interethos.com?subject=Interested%20in%20contributing" class="btn hero-cta btn-shimmer"
-          >Bring your questions</a
-        >
+        <h1 class="hero-heading">{c.hero_heading}</h1>
+        <p class="hero-sub">{c.hero_sub}</p>
+        <a href={c.hero_cta_href} class="btn hero-cta btn-shimmer">{c.hero_cta}</a>
       </div>
 
       <div class="hero-right">
-        <p class="hero-desc">
-          InterEthos is assembling its first cohort of contributors.
-        </p>
-        <p class="hero-body">
-          We are looking for people whose thinking doesn't fit neatly into a
-          single discipline — researchers who build, builders who theorize,
-          lawyers who design, designers who govern, writers who code,
-          technologists who ask philosophical questions about what they've made.
-        </p>
-        <blockquote class="content-quote">
-          The qualification is not a credential. It is the quality of the
-          questions you bring and your willingness to follow them wherever they
-          lead.
-        </blockquote>
+        <p class="hero-desc">{c.hero_desc}</p>
+        <p class="hero-body" set:html={c.hero_body} />
+        <blockquote class="hero-quote">{c.hero_quote}</blockquote>
       </div>
+
     </div>
   </section>
 
@@ -48,15 +57,20 @@ const sections = [
     <div class="content-inner container">
 
       <!-- Sidebar -->
-      <aside class="content-sidebar" x-data="magellanContribute">
-        <p class="sidebar-heading">On contributing</p>
-        <p class="sidebar-sub">join the inquiry</p>
+      <aside class="content-sidebar" x-data="magellan">
+        <p class="sidebar-heading">{c.sidebar_heading}</p>
+        <p class="sidebar-sub">{c.sidebar_sub}</p>
 
         <nav class="sidebar-nav" aria-label="Page sections">
-          <a href="#participation" class="sidebar-link" :class="{ 'is-active': active === 'participation' }">The nature of participation</a>
-          <a href="#belonging"     class="sidebar-link" :class="{ 'is-active': active === 'belonging' }">On who belongs here</a>
-          <a href="#inquiry"       class="sidebar-link" :class="{ 'is-active': active === 'inquiry' }">On current inquiry</a>
-          <a href="#finding"       class="sidebar-link" :class="{ 'is-active': active === 'finding' }">On finding us</a>
+          {c.sections.map(({ id, label }) => (
+            <a
+              href={`#${id}`}
+              class="sidebar-link"
+              :class={`{ 'is-active': active === '${id}' }`}
+            >
+              {label}
+            </a>
+          ))}
         </nav>
 
         <div class="sidebar-links">
@@ -69,29 +83,29 @@ const sections = [
       <div class="content-main">
 
         <div class="content-block" id="participation">
-          <h2 class="content-heading">The nature of participation</h2>
-          <p>Contributing to InterEthos is <em>not</em> membership. There are no profiles, no retention metrics, no engagement scores. What holds the collective together is shared orientation toward questions that don't have institutional homes yet.</p>
-          <p>At this stage contributing might mean co-authoring a research essay. Developing a prototype as a form of argument. Bringing a theoretical instrument from your discipline to a problem another contributor has identified. Reviewing work in progress. Or simply being a part of the discourse. We can schedule meetings (virtual and in-person) but most of our comms will be async.</p>
-          <p>The work is collective. The credit is distributed. The findings are designed to travel.</p>
+          <h2 class="content-heading">{c.participation_heading}</h2>
+          <p set:html={c.participation_p1} />
+          <p set:html={c.participation_p2} />
+          <p set:html={c.participation_p3} />
         </div>
 
         <div class="content-block" id="belonging">
-          <h2 class="content-heading">On who belongs here</h2>
-          <p>We are particularly interested in people with direct experience inside the systems we study — people who have built platforms, designed infrastructure, written governance frameworks, shipped products, run communities, or made decisions about how digital systems work and for whom.</p>
-          <p>We are also interested in people who study these systems from the outside — anthropologists, legal scholars, historians, philosophers, policy researchers — whose frameworks illuminate what first-person experience alone cannot see.</p>
-          <p>And we are interested in people who don't fit either category but have something serious to contribute to the questions we're asking.</p>
+          <h2 class="content-heading">{c.belonging_heading}</h2>
+          <p set:html={c.belonging_p1} />
+          <p set:html={c.belonging_p2} />
+          <p set:html={c.belonging_p3} />
         </div>
 
         <div class="content-block" id="inquiry">
-          <h2 class="content-heading">On current inquiry</h2>
-          <p>Our current research includes <em>Razorblade</em> — a study of one hundred randomized platform abuse reports examined through the lens of Hanlon's razor, mapping the language of harm reporting, the perception of intent, and the gap between what platforms claim their processes are and what users experience them to be.</p>
-          <p>We are also developing the theoretical framework of <em>Loop Legitimation</em> — the mechanism by which digital systems produce the conditions of their own acceptance — and the research program that will test, extend and complicate it.</p>
+          <h2 class="content-heading">{c.inquiry_heading}</h2>
+          <p set:html={c.inquiry_p1} />
+          <p set:html={c.inquiry_p2} />
         </div>
 
         <div class="content-block" id="finding">
-          <h2 class="content-heading">On finding us</h2>
-          <p>We are not building a community. We are building a body of work. The network forms around that, among people who find it useful.</p>
-          <p>If the questions we're asking are questions you've been asking — and you want to think about them with people who have been inside what they're studying — we'd like to hear from you.</p>
+          <h2 class="content-heading">{c.finding_heading}</h2>
+          <p>{c.finding_p1}</p>
+          <p set:html={c.finding_p2} />
         </div>
 
       </div>
@@ -101,6 +115,8 @@ const sections = [
 </BaseLayout>
 
 <style>
+  /* ---- Hero ---------------------------------------------------------------- */
+
   .hero {
     border-bottom: var(--border-width) solid var(--heather);
     padding-block: var(--space-16);
@@ -158,7 +174,7 @@ const sections = [
     color: var(--pickled-blue);
   }
 
-  .hero-right blockquote {
+  .hero-quote {
     font-style: italic;
     font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
@@ -285,8 +301,7 @@ const sections = [
     max-width: 68ch;
   }
 
-
-/* ---- Responsive ---------------------------------------------------------- */
+  /* ---- Responsive ---------------------------------------------------------- */
 
   @media (max-width: 64rem) {
     .content-inner {
@@ -341,4 +356,3 @@ const sections = [
     }
   }
 </style>
-

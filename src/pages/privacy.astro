@@ -1,43 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadPage } from '../lib/content';
+import { Content as PrivacyContent } from '../content/privacy.md';
+
+const { meta } = loadPage('privacy');
 ---
 
-<BaseLayout
-  title="Privacy Policy"
-  description="Our privacy policy explains how we collect, use, and protect your information."
->
+<BaseLayout title={meta.title ?? undefined} description={meta.description}>
   <section class="page-section">
     <div class="container">
       <h1>Privacy Policy</h1>
       <div class="markdown">
-        <p><em>Last updated: April 2026</em></p>
-
-        <h2>The short version</h2>
-        <p>We don't track you. We don't sell your data. We won't know who you are without your consent.</p>
-
-        <h2>What we collect (and why)</h2>
-        <p>When you visit this site, our web server generates basic access logs — things like your IP address, the page you requested, and your browser type. This is standard plumbing that keeps the lights on. We use these logs only to diagnose technical problems and understand rough traffic patterns (e.g., "a few hundred people visited this week"). We don't link them to any identity, and we don't hold onto them any longer than necessary.</p>
-        <p>That's it. No cookies tracking your browsing history. No fingerprinting. No pixels phoning home to ad networks. No "analytics" suite watching your every scroll and click.</p>
-
-        <h2>What we don't do</h2>
-        <ul>
-          <li>We don't use third-party advertising or tracking services.</li>
-          <li>We don't sell, share, or trade any information about visitors — ever.</li>
-          <li>We don't build profiles on users.</li>
-          <li>We don't use social login buttons that let platforms follow you around the web.</li>
-        </ul>
-
-        <h2>If you contact us</h2>
-        <p>If you email us or reach out through a contact form, we'll use what you share to reply to you. We won't add you to mailing lists, share your message with others, or archive your details beyond what the conversation requires.</p>
-
-        <h2>Third-party services</h2>
-        <p>We aim to host our own infrastructure wherever possible. If we ever embed content from a third party (a video, a map, a font), we'll note it here. Right now: none.</p>
-
-        <h2>A word on why this matters</h2>
-        <p>We study power, culture, and technology. We think surveillance capitalism is one of the defining harms of the modern internet. It would be pretty embarrassing to run a site like ours while quietly feeding your browsing habits to a data broker. We won't.</p>
-
-        <h2>Changes to this policy</h2>
-        <p>If we ever change how we handle data in a meaningful way, we'll update this page and note the date at the top. We won't bury it.</p>
+        <PrivacyContent />
       </div>
     </div>
   </section>
@@ -47,7 +21,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .page-section {
     padding-block: var(--space-24);
     background-color: var(--mystic);
-border-bottom: var(--border-width) solid var(--heather);
+    border-bottom: var(--border-width) solid var(--heather);
   }
 
   h1 {
@@ -59,13 +33,36 @@ border-bottom: var(--border-width) solid var(--heather);
     margin-bottom: var(--space-12);
   }
 
-  .markdown h2 {
+  .markdown {
+    max-width: 68ch;
+  }
+
+  .markdown :global(h2) {
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
     letter-spacing: var(--tracking-normal);
+    color: var(--bunker);
+    margin-top: var(--space-10);
+    margin-bottom: var(--space-3);
   }
 
-  .markdown {
-    max-width: 68ch;
+  .markdown :global(p),
+  .markdown :global(li) {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--bunker);
+  }
+
+  .markdown :global(ul) {
+    padding-left: var(--space-6);
+    margin-top: var(--space-2);
+  }
+
+  .markdown :global(li) {
+    margin-bottom: var(--space-2);
+  }
+
+  .markdown :global(p + p) {
+    margin-top: var(--space-4);
   }
 </style>

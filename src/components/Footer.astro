@@ -1,12 +1,8 @@
 ---
-import { SITE } from '../config/site';
+import { loadGlobal } from '../lib/content';
 
+const g = loadGlobal();
 const year = new Date().getFullYear();
-
-const footerLinks = [
-  { label: 'Privacy', href: '/privacy'                              },
-  { label: 'Github',  href: 'https://github.com/interethos', external: true },
-];
 ---
 
 <div class="footer-wrap grid-bg-mystic">
@@ -15,27 +11,19 @@ const footerLinks = [
     <div class="container superfooter-inner">
 
       <div class="superfooter-left">
-        <p class="superfooter-desc">
-          A transdisciplinary research collective examining the interplay between power,
-          culture, and technology on the internet.
-        </p>
+        <p class="superfooter-desc">{g.superfooter_desc}</p>
         <p class="superfooter-support">
-          InterEthos Research is proud to support <a href="https://stillourinternet.org" class="superfooter-link" target="_blank" rel="noopener noreferrer">Still Our Internet</a> —
-          an independent nonprofit working at the intersection of digital rights, AI accountability
-          and public-interest technology. InterEthos produces the inquiry. Still Our Internet acts on it.
+          {g.superfooter_support_pre} <a href={g.superfooter_support_link_href} class="superfooter-link" target="_blank" rel="noopener noreferrer">{g.superfooter_support_link_text}</a> — {g.superfooter_support_post}
         </p>
-        <p class="superfooter-tagline">Nullius in Verba.</p>
+        <p class="superfooter-tagline">{g.superfooter_tagline}</p>
       </div>
 
       <div class="superfooter-right">
-        <p class="superfooter-lead">
-          Testing frameworks against observable conditions and seeing what they reveal.
-          And what they <em>obscure</em>.
-        </p>
+        <p class="superfooter-lead" set:html={g.superfooter_lead} />
         <ul class="superfooter-list">
-          <li>First-person infrastructure research</li>
-          <li>Prototype development as a form of argument</li>
-          <li>Transdisciplinary inquiry without institutional allegiance</li>
+          {(g.superfooter_items as string[]).map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
       </div>
 
@@ -46,13 +34,13 @@ const footerLinks = [
     <div class="container footer-inner">
 
     <div class="footer-left">
-      <p class="footer-tagline">{SITE.description}</p>
-      <p class="footer-copy">&copy; {year} {SITE.name}. All rights reserved.</p>
+      <p class="footer-tagline">{g.description}</p>
+      <p class="footer-copy">&copy; {year} {g.name}. All rights reserved.</p>
     </div>
 
     <nav class="footer-nav" aria-label="Footer navigation">
       <ul role="list">
-        {footerLinks.map(({ label, href, external }) => (
+        {g.footer_links.map(({ label, href, external }) => (
           <li>
             <a
               href={href}
