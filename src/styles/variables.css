@@ -3,6 +3,9 @@
      Colors
   -------------------------------------------------------------------------- */
    --white: #ffffff;
+   --shark: #1f2225;
+   --cod-gray: #181818;
+   --translucent-cod: rgba(16, 16, 16, 0.6);
    --mystic: #dce4ed;
    --geyser: #ccd5e0;
    --heather: #b8c8d5;
@@ -56,6 +59,7 @@
    --leading-relaxed: 1.75;
 
    /* Letter spacing */
+   --tracking-display: -0.5px;
    --tracking-tight: -0.125rem;
    --tracking-normal: 0;
    --tracking-wide: 0.125rem;

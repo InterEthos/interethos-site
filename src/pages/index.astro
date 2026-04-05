@@ -148,20 +148,21 @@ const sections = [
 
   .hero-heading {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 0.625rem + 2.5vw, 2rem);
+    font-size: var(--text-3xl);
     font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.125rem;
-    color: var(--bunker);
+    letter-spacing: var(--tracking-display);
+    color: var(--shark);
     margin-bottom: var(--space-3);
   }
 
   .hero-sub {
     font-family: var(--font-display);
     font-style: normal;
-    font-size: clamp(0.875rem, 0.5rem + 1.25vw, 1.25rem);
+    font-size: var(--text-3xl);
     font-weight: 400;
-    color: var(--bayoux);
+    letter-spacing: var(--tracking-display);
+    color: var(--translucent-cod);
     margin-bottom: var(--space-8);
   }
 
@@ -172,17 +173,19 @@ const sections = [
 
   .hero-desc {
     font-family: var(--font-display);
-    font-size: clamp(1.125rem, 1rem + 1vw, 1.625rem);
+    font-size: var(--text-2xl);
     font-weight: 400;
     line-height: var(--leading-snug);
-    color: var(--bunker);
+    letter-spacing: var(--tracking-display);
+    color: var(--shark);
     margin: 1rem 0 4rem 0;
   }
 
   .hero-body {
-    font-size: var(--text-base);
+    font-size: var(--text-xl);
     line-height: var(--leading-relaxed);
-    color: var(--pickled-blue);
+    letter-spacing: 0.25px;
+    color: var(--shark);
   }
 
   .hero-body + .hero-body {
@@ -199,7 +202,7 @@ const sections = [
 
   .content-inner {
     display: grid;
-    grid-template-columns: 13rem 1fr;
+    grid-template-columns: 5fr 8fr;
     gap: var(--space-16);
     align-items: start;
   }
@@ -212,16 +215,19 @@ const sections = [
 
   .sidebar-heading {
     font-family: var(--font-display);
-    font-size: var(--text-lg);
+    font-size: var(--text-3xl);
     font-weight: 400;
-    color: var(--bunker);
+    letter-spacing: var(--tracking-display);
+    color: var(--shark);
     margin-bottom: var(--space-1);
   }
 
   .sidebar-sub {
-    font-style: italic;
-    font-size: var(--text-sm);
-    color: var(--bayoux);
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 400;
+    letter-spacing: var(--tracking-display);
+    color: var(--translucent-cod);
     margin-bottom: var(--space-6);
   }
 
@@ -234,21 +240,34 @@ const sections = [
   }
 
   .sidebar-link {
-    font-size: var(--text-xs);
+    font-size: var(--text-base);
+    font-weight: 400;
     line-height: var(--leading-snug);
-    color: var(--bayoux);
+    color: var(--cod-gray);
     text-decoration: none;
     padding-block: var(--space-2);
-    border-left: 0.125rem solid transparent;
+    /* 5px transparent border — reserves space so active border doesn't shift layout */
+    border-left: 5px solid transparent;
     margin-left: calc(-1 * var(--space-4) - var(--border-width));
-    padding-left: calc(var(--space-4) - 0.125rem);
-    transition: color var(--transition-fast), border-color var(--transition-fast);
+    padding-left: calc(var(--space-4) - 5px);
+    transition:
+      color          var(--transition-fast),
+      border-color   var(--transition-fast),
+      margin-left    var(--transition-base),
+      padding-left   var(--transition-base),
+      font-weight    var(--transition-base);
   }
 
-  .sidebar-link:hover,
+  .sidebar-link:hover {
+    border-left-color: var(--heather);
+  }
+
   .sidebar-link.is-active {
-    color: var(--bunker);
-    border-left-color: var(--bunker);
+    font-weight: 700;
+    border-left-color: white;
+    /* indent via BOTH margin-left (element moves right) and padding-left (text moves right) */
+    margin-left: calc(-1 * var(--space-4) - var(--border-width) + var(--space-3));
+    padding-left: calc(var(--space-4) - 5px + var(--space-2));
   }
 
   .sidebar-links {
@@ -261,7 +280,8 @@ const sections = [
   .sidebar-ext {
     font-size: var(--text-xs);
     font-weight: var(--font-semibold);
-    color: var(--bunker);
+    font-style: italic;
+    color: var(--cod-gray);
     text-decoration: none;
     transition: color var(--transition-fast);
   }
@@ -274,6 +294,7 @@ const sections = [
   .content-main {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
 
   .content-block {
@@ -296,15 +317,16 @@ const sections = [
   .content-heading {
     font-family: var(--font-sans);
     font-size: var(--text-sm);
-    font-weight: var(--font-semibold);
+    font-weight: var(--font-bold);
     letter-spacing: var(--tracking-normal);
-    color: var(--bunker);
+    color: var(--shark);
   }
 
   .content-block p {
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
     line-height: var(--leading-relaxed);
-    color: var(--bunker);
+    letter-spacing: 0.153px;
+    color: var(--shark);
     max-width: 68ch;
   }
 
@@ -323,7 +345,6 @@ const sections = [
 
   @media (max-width: 64rem) {
     .content-inner {
-      grid-template-columns: 11rem 1fr;
       gap: var(--space-10);
     }
   }
@@ -356,14 +377,19 @@ const sections = [
 
     .sidebar-link {
       border-left: none;
-      border-bottom: 0.125rem solid transparent;
+      border-bottom: 5px solid transparent;
       margin-left: 0;
       padding-left: 0;
       padding-bottom: var(--space-1);
+      transition:
+        color          var(--transition-fast),
+        border-color   var(--transition-fast),
+        font-weight    var(--transition-base);
     }
 
     .sidebar-link.is-active {
-      border-bottom-color: var(--bunker);
+      font-weight: 700;
+      border-bottom-color: white;
     }
 
     .sidebar-links {
