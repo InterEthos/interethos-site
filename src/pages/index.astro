@@ -1,49 +1,65 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
+import { loadGlobal, loadPage } from '../lib/content';
+
+const global = loadGlobal();
+const { meta, content } = loadPage('home');
+const c = content as {
+  hero_heading: string;
+  hero_sub: string;
+  hero_cta: string;
+  hero_cta_href: string;
+  hero_body_1: string;
+  hero_body_2: string;
+  sidebar_heading: string;
+  sidebar_sub: string;
+  sections: Array<{ id: string; label: string }>;
+  collective_heading: string;
+  collective_p1: string;
+  inquiry_heading: string;
+  inquiry_p1: string;
+  inquiry_p2: string;
+  inquiry_p3: string;
+  inquiry_quote: string;
+  methodology_heading: string;
+  methodology_p1: string;
+  methodology_p2: string;
+  outputs_heading: string;
+  outputs_p1: string;
+  outputs_p2: string;
+  direction_heading: string;
+  direction_p1_pre: string;
+  direction_p1_link_text: string;
+  direction_p1_link_href: string;
+  direction_p2: string;
+  direction_p3: string;
+};
 
 const jsonLD = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: SITE.name,
-  description: SITE.description,
-  url: SITE.url,
+  name: global.name,
+  description: global.description,
+  url: global.url,
 };
-
-const sections = [
-  { id: 'collective',  label: 'On the nature of the collective' },
-  { id: 'inquiry',     label: 'On the subject of inquiry'       },
-  { id: 'methodology', label: 'On methodology'                  },
-  { id: 'outputs',     label: 'On outputs or forms'             },
-  { id: 'direction',   label: 'On direction'                    },
-];
 ---
 
-<BaseLayout description={SITE.description} jsonLD={jsonLD}>
+<BaseLayout description={meta.description} jsonLD={jsonLD}>
 
   <!-- ---------------------------------------------------------------- Hero -->
   <section class="hero grid-bg-mystic">
     <div class="hero-inner container">
 
       <div class="hero-left">
-        <h1 class="hero-heading">Nullius in verba.</h1>
-        <p class="hero-sub">take no one's word</p>
-        <a href="/about" class="btn hero-cta btn-shimmer">Join the inquiry</a>
+        <h1 class="hero-heading">{c.hero_heading}</h1>
+        <p class="hero-sub">{c.hero_sub}</p>
+        <a href={c.hero_cta_href} class="btn hero-cta btn-shimmer">{c.hero_cta}</a>
       </div>
 
       <div class="hero-right">
-        <p class="hero-desc">{SITE.description}</p>
-        <p class="hero-body">
-          InterEthos is fascinated by what gives the internet its culture, the economics
-          that shape it, the governance structures that constrain it, the identity
-          formations it makes available and the rights questions it keeps generating and
-          <em>deferring</em>.
-        </p>
-        <p class="hero-body">
-          Where most groups study the internet as a policy problem or technical system,
-          we study it as a cultural force with a character that determines what systems
-          incentivize, produce and normalize.
-        </p>
+        <p class="hero-desc">{meta.description}</p>
+        <p class="hero-body" set:html={c.hero_body_1} />
+        <p class="hero-body">{c.hero_body_2}</p>
       </div>
 
     </div>
@@ -54,15 +70,12 @@ const sections = [
     <div class="content-inner container">
 
       <!-- Sidebar -->
-      <aside
-        class="content-sidebar"
-        x-data="magellan"
-      >
-        <p class="sidebar-heading">On InterEthos</p>
-        <p class="sidebar-sub">first-person research</p>
+      <aside class="content-sidebar" x-data="magellan">
+        <p class="sidebar-heading">{c.sidebar_heading}</p>
+        <p class="sidebar-sub">{c.sidebar_sub}</p>
 
         <nav class="sidebar-nav" aria-label="Page sections">
-          {sections.map(({ id, label }) => (
+          {c.sections.map(({ id, label }) => (
             <a
               href={`#${id}`}
               class="sidebar-link"
@@ -83,44 +96,42 @@ const sections = [
       <div class="content-main">
 
         <div class="content-block" id="collective">
-          <h2 class="content-heading">On the nature of the collective</h2>
-          <p>InterEthos is a transdisciplinary research collective. Transdisciplinary means something specific to us — instead of academics from adjacent departments we are an open collective of people with genuinely diverse backgrounds and thinking. Researchers and engineers. Lawyers and designers. Writers and technologists. The qualification for contributing is the quality of the questions you bring, not the institution that trained you to ask them.</p>
+          <h2 class="content-heading">{c.collective_heading}</h2>
+          <p>{c.collective_p1}</p>
         </div>
 
         <div class="content-block" id="inquiry">
-          <h2 class="content-heading">On the subject of inquiry</h2>
-          <p>The internet is not a neutral medium. It produces culture, and with that the formation of identity, desire and power. The systems people use daily are actively shaping what they consider possible, normal and acceptable. Most research examines what those systems extract or whom they harm. We are interested in the mechanism underneath — how digital systems produce the very orientations through which people understand, accept and defend them.</p>
-          <p>We call this mechanism <em>Loop Legitimation</em>.</p>
-          <p>Loop Legitimation operates through three interlocking processes. (1) The normalization of system outputs as authentic preferences. (2) The production of inevitability as a felt quality of infrastructure. (3) And the digitized <u>diffusion of responsibility</u> across networks of builders, platforms, users and institutions (where no individual actor experiences themselves as causally responsible for the whole).</p>
-          <blockquote class="content-quote">
-            The most consequential things the internet is doing are the things that have
-            stopped <em>feeling</em> like things the internet is doing.
-          </blockquote>
+          <h2 class="content-heading">{c.inquiry_heading}</h2>
+          <p>{c.inquiry_p1}</p>
+          <p set:html={c.inquiry_p2} />
+          <p set:html={c.inquiry_p3} />
+          <blockquote class="content-quote" set:html={c.inquiry_quote} />
         </div>
 
         <div class="content-block" id="methodology">
-          <h2 class="content-heading">On methodology</h2>
-          <p>Most of us have been intimately involved in designing, building, shipping, and shaping technologies, experiences, infrastructure, events, public goods, research, and ecosystems on the web. And some of what we built (however successful) is part of what we're studying.</p>
-          <p>We practice first-person infrastructure research and endogenous inquiry — ways of working that treat knowledge produced by construction and direct participation as primary material. When language fails we build something instead. The prototype is not a product. For us, it's how we think and a demonstration that things could be otherwise.</p>
+          <h2 class="content-heading">{c.methodology_heading}</h2>
+          <p>{c.methodology_p1}</p>
+          <p>{c.methodology_p2}</p>
         </div>
 
         <div class="content-block" id="outputs">
-          <h2 class="content-heading">On outputs or forms</h2>
-          <p>Our primary output at this stage are research essays — argumentative, citational, transdisciplinary pieces that develop mental models, language and frameworks for the conditions of digital life, and what more honest, more accountable versions of those conditions might look like.</p>
-          <p>The development of our research essays can lead to prototypes, program development experimentation and new orders of inquiry. And all of these outputs can serve as primitives for further exploration.</p>
+          <h2 class="content-heading">{c.outputs_heading}</h2>
+          <p>{c.outputs_p1}</p>
+          <p>{c.outputs_p2}</p>
         </div>
 
         <div class="content-block" id="direction">
-          <h2 class="content-heading">On direction</h2>
-          <p>InterEthos is early. We intend to develop the collective into a decentralized research institute — eventually structured as a DAO, governed by its contributors, accountable to the work rather than to institutional convention. InterEthos makes it everybody's problem to examine. Still Our Internet moves it toward the life we want to live. <a href="https://stillourinternet.org" target="_blank" rel="noopener noreferrer">StillOurInternet.org</a></p>
-          <p>We are particularly interested in people with direct experience inside the systems we study — those who have built platforms, designed infrastructure, written governance frameworks, shipped products, run communities, or made decisions about how digital systems work and for whom.</p>
-          <p>We are also interested in people who study these systems from the outside — anthropologists, legal scholars, historians, philosophers, policy researchers — whose frameworks illuminate what first-person experience alone cannot see. And we are interested in people who don't fit either category but have something serious to contribute to the questions we're asking.</p>
+          <h2 class="content-heading">{c.direction_heading}</h2>
+          <p>
+            {c.direction_p1_pre} <a href={c.direction_p1_link_href} target="_blank" rel="noopener noreferrer">{c.direction_p1_link_text}</a>
+          </p>
+          <p>{c.direction_p2}</p>
+          <p>{c.direction_p3}</p>
         </div>
 
       </div>
     </div>
   </section>
-
 
 </BaseLayout>
 

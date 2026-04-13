@@ -1,0 +1,29 @@
+name: InterEthos
+tagline: "Nullius in verba. Take no one's word."
+description: InterEthos is a transdisciplinary research collective examining the interplay between power, culture, and technology on the internet.
+url: https://interethos.org
+title_postfix: " — InterEthos"
+og_image: /og-image.png
+
+nav_links[5]{label,href,external}:
+  Home,/,false
+  About,"/#about",false
+  Research,/research,false
+  Contribute,/contribute,false
+  Github,https://github.com/interethos,true
+
+footer_links[2]{label,href,external}:
+  Privacy,/privacy,false
+  Github,https://github.com/interethos,true
+
+superfooter_desc: "A transdisciplinary research collective examining the interplay between power, culture, and technology on the internet."
+superfooter_support_pre: InterEthos Research is proud to support
+superfooter_support_link_text: Still Our Internet
+superfooter_support_link_href: https://stillourinternet.org
+superfooter_support_post: "an independent nonprofit working at the intersection of digital rights, AI accountability and public-interest technology. InterEthos produces the inquiry. Still Our Internet acts on it."
+superfooter_tagline: "Nullius in Verba."
+superfooter_lead: "Testing frameworks against observable conditions and seeing what they reveal. And what they <em>obscure</em>."
+superfooter_items[3]:
+  - First-person infrastructure research
+  - Prototype development as a form of argument
+  - Transdisciplinary inquiry without institutional allegiance

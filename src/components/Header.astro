@@ -1,6 +1,8 @@
 ---
 import Nav from "./Nav.astro";
-import { SITE } from "../config/site";
+import { loadGlobal } from "../lib/content";
+
+const { name } = loadGlobal();
 ---
 
 <script is:inline>
@@ -17,8 +19,8 @@ import { SITE } from "../config/site";
 
 <header class="site-header grid-bg-mystic" role="banner">
   <div class="container header-inner">
-    <a href="/" class="site-logo" aria-label={`${SITE.name} — go to homepage`}>
-      {SITE.name}
+    <a href="/" class="site-logo" aria-label={`${name} — go to homepage`}>
+      {name}
     </a>
     <Nav />
   </div>
